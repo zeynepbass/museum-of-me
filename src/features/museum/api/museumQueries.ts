@@ -36,6 +36,7 @@ export function useMuseum(slug: string, viewerId: ID | null) {
   return useQuery({
     queryKey: museumKeys.detail(slug, viewerId),
     queryFn: () => museumService.getBySlug(slug, viewerId),
+    enabled: Boolean(slug),
     retry: false,
   })
 }
