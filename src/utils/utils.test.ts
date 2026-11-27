@@ -54,3 +54,26 @@ describe('format helpers', () => {
     expect(formatPeriod([])).toBe('—')
   })
 })
+
+describe('Turkish suffixes', async () => {
+  const { withDative, withGenitive } = await import('./turkish')
+
+  it('adds the genitive suffix with vowel harmony', () => {
+    expect(withGenitive('Defne')).toBe("Defne'nin")
+    expect(withGenitive('Emre')).toBe("Emre'nin")
+    expect(withGenitive('Selin')).toBe("Selin'in")
+    expect(withGenitive('Kerem')).toBe("Kerem'in")
+    expect(withGenitive('Ada')).toBe("Ada'nın")
+    expect(withGenitive('Mert')).toBe("Mert'in")
+    expect(withGenitive('Okan')).toBe("Okan'ın")
+    expect(withGenitive('Umut')).toBe("Umut'un")
+    expect(withGenitive('Gül')).toBe("Gül'ün")
+  })
+
+  it('adds the dative suffix with vowel harmony', () => {
+    expect(withDative('Defne')).toBe("Defne'ye")
+    expect(withDative('Ada')).toBe("Ada'ya")
+    expect(withDative('Selin')).toBe("Selin'e")
+    expect(withDative('Okan')).toBe("Okan'a")
+  })
+})

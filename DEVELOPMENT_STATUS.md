@@ -18,8 +18,8 @@ Son güncelleme: 2026-11-27
 | 4 — Tasarım sistemi | `feature/design-system` | Tamamlandı, merge edildi, branch silindi |
 | 4b — Veri katmanı | `feature/data-layer` | Tamamlandı, merge edildi, branch silindi |
 | 5 — Landing | `feature/landing-page` | Tamamlandı, merge edildi, branch silindi |
-| 6 — Kimlik doğrulama | `feature/auth` | Tamamlandı (merge aşamasında) |
-| 7 — Müze yönetimi | `feature/museum-management` | Bekliyor |
+| 6 — Kimlik doğrulama | `feature/auth` | Tamamlandı, merge edildi, branch silindi |
+| 7 — Müze yönetimi | `feature/museum-management` | Tamamlandı (merge aşamasında) |
 | 8 — Salon yönetimi | `feature/exhibition-management` | Bekliyor |
 | 9 — Anılar | `feature/memories` | Bekliyor |
 | 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Bekliyor |
@@ -36,13 +36,15 @@ Son güncelleme: 2026-11-27
 
 - **Kimlik doğrulama (mock):** giriş, kayıt, şifremi unuttum, yeni şifre, çıkış; Zod doğrulama, şifre gücü, "Beni hatırla" (localStorage / sessionStorage), korumalı ve misafir rotaları, hesap menüsü, mobil sekme çubuğu. Sıfırlama e-postası gönderilmez; bağlantı ekranda "Demo sürümü" notuyla gösterilir. Tarayıcıda uçtan uca doğrulandı.
 
+- **Müze yönetimi:** müze oluşturma sayfası (hesap başına bir müze), üç sütunlu editör kabuğu (üst çubuk, yapı paneli, tuval, düzenleyici; mobilde alttan açılan sayfa), müze bilgileri formu, kapak seçici (hazır görseller, dosya seçme, sürükle-bırak; tarayıcıda 1600 px'e küçültülür), yayınla/yayından kaldır, onaylı müze silme. Türkçe iyelik/yönelme ekleri için yardımcı eklendi.
+
 ## Sıradaki aşama
 
-Faz 7 — Müze yönetimi (`feature/museum-management`): müze oluşturma, editör kabuğu, müze bilgilerini düzenleme, kapak, yayınla/yayından kaldır, müzeyi silme.
+Faz 8 — Salon yönetimi (`feature/exhibition-management`): salon ekleme, düzenleme, silme, duvar rengi, kapak ve sürükle-bırak sıralama.
 
 ## Geçici olarak eksik bağlantılar
 
-Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösterir: `/m/:slug` (Faz 10), `/studio` ve `/studio/new` (Faz 7), `/explore` (Faz 11), `/profile` (Faz 12).
+Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösterir: `/m/:slug` (Faz 10), `/explore` (Faz 11), `/profile` (Faz 12).
 
 ## Son test sonuçları
 
@@ -50,7 +52,7 @@ Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösteri
 |---|---|
 | `npm run typecheck` | Geçti |
 | `npm run lint` | Geçti (0 uyarı) |
-| `npm test` | 39/39 test geçti |
+| `npm test` | 46/46 test geçti |
 | `npm run build` | Geçti (sayfalar tembel yüklenen ayrı parçalar) |
 | Tarayıcı doğrulaması | Landing ve 404: 3 kırılımda sorun yok (Playwright + Chrome, geçici betik) |
 
