@@ -15,8 +15,9 @@ Son güncelleme: 2026-11-27
 | 1 — Depo incelemesi | — | Tamamlandı |
 | 2 — Tasarım analizi | — | Tamamlandı |
 | 3 — Proje kurulumu | `feature/project-setup` | Tamamlandı, `main`'e merge edildi, branch silindi |
-| 4 — Tasarım sistemi | `feature/design-system` | Devam ediyor |
-| 5 — Landing | `feature/landing-page` | Bekliyor |
+| 4 — Tasarım sistemi | `feature/design-system` | Tamamlandı, merge edildi, branch silindi |
+| 4b — Veri katmanı | `feature/data-layer` | Tamamlandı, merge edildi, branch silindi |
+| 5 — Landing | `feature/landing-page` | Tamamlandı (merge aşamasında) |
 | 6 — Kimlik doğrulama | `feature/auth` | Bekliyor |
 | 7 — Müze yönetimi | `feature/museum-management` | Bekliyor |
 | 8 — Salon yönetimi | `feature/exhibition-management` | Bekliyor |
@@ -27,18 +28,15 @@ Son güncelleme: 2026-11-27
 | 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Bekliyor |
 | 14 — Dokümantasyon ve lisans | `feature/documentation` | Bekliyor |
 
-## Faz 4 — Tasarım sistemi (devam ediyor)
+## Tamamlanan işler (özet)
 
-Tamamlananlar:
-- shadcn primitifleri (dialog, dropdown, sheet, switch, checkbox, label, tooltip, toast, button) tasarım token'larıyla yeniden biçimlendirildi.
-- Atomlar: Wordmark, RoomNumeral, Badge, Chip, Avatar, Skeleton, Spinner, Input, Textarea, Select, ResponsiveImage.
-- Moleküller: Frame + Placard (Artwork), FormField, Byline, StatList, SectionHead, StateCard / EmptyWall.
-- Organizma: ConfirmDialog.
-- Salon duvar rengi temaları (`src/lib/wallColors.ts`).
+- **Tasarım sistemi:** shadcn primitifleri token'larla yeniden biçimlendirildi; atomlar, moleküller (Frame + Placard, FormField, Byline, StatList, StateCard), ConfirmDialog.
+- **Veri katmanı:** `src/data/seed.ts` (8 kurgusal müze), IndexedDB tabanlı mock servisler (auth, müze, salon, anı, ziyaretçi defteri, profil, görsel). Sahiplik kontrolleri ve zincirleme silme testlerle doğrulandı.
+- **Landing:** hero duvarı, salon planlı önizleme, öne çıkan müzeler, nasıl çalışır, özellikler, kategori filtreli keşif, CTA, footer, mobil menü, 404. Masaüstü/tablet/mobil tarayıcıda doğrulandı; konsol hatası, kırık görsel ve yatay taşma yok.
 
-Kalan:
-- Tasarım görsellerinin `public/images` altına kopyalanması ve 800 px varyantları.
-- Commit, merge, branch silme.
+## Sıradaki aşama
+
+Faz 6 — Kimlik doğrulama (`feature/auth`): oturum deposu, giriş/kayıt/şifre sıfırlama sayfaları, korumalı rotalar, uygulama menüsü ve mobil sekme çubuğu.
 
 ## Son test sonuçları
 
@@ -46,8 +44,9 @@ Kalan:
 |---|---|
 | `npm run typecheck` | Geçti |
 | `npm run lint` | Geçti (0 uyarı) |
-| `npm test` | 14/14 test geçti |
-| `npm run build` | Faz 3 sonunda geçti; Faz 4 için yeniden çalıştırılacak |
+| `npm test` | 30/30 test geçti |
+| `npm run build` | Geçti (sayfalar tembel yüklenen ayrı parçalar) |
+| Tarayıcı doğrulaması | Landing ve 404: 3 kırılımda sorun yok (Playwright + Chrome, geçici betik) |
 
 ## Açık hatalar
 
