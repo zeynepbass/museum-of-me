@@ -1,20 +1,17 @@
 import { useIsMutating } from '@tanstack/react-query'
+import { ImageIcon, Plus, SlidersHorizontal } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { toast } from 'sonner'
-import { Alert } from '@/components/molecules/Alert'
 import { ConfirmDialog } from '@/components/organisms/ConfirmDialog'
 import { ErrorPage } from '@/components/templates/ErrorPage'
 import { PageLoader } from '@/components/templates/PageLoader'
+import { Button } from '@/components/ui/button'
 import { paths } from '@/app/router/paths'
 import { useCurrentUser } from '@/features/auth/api/authQueries'
-import {
-  useDeleteMuseum,
-  useSetMuseumVisibility,
-  useUpdateMuseum,
-} from '@/features/museum/api/museumMutations'
+import { useReorderExhibitions } from '@/features/exhibition/api/exhibitionMutations'
+import { useDeleteMuseum, useSetMuseumVisibility } from '@/features/museum/api/museumMutations'
 import { useOwnedMuseum } from '@/features/museum/api/museumQueries'
-import { MuseumForm } from '@/features/museum/components/MuseumForm'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { errorMessage } from '@/services/errors'
 import type { ID, MuseumDetail } from '@/types/domain'
@@ -23,10 +20,11 @@ import { EditorCanvas } from '../components/EditorCanvas'
 import { EditorInspector } from '../components/EditorInspector'
 import { EditorSidebar } from '../components/EditorSidebar'
 import { EditorTopBar } from '../components/EditorTopBar'
-import { InspectorActions } from '../components/InspectorActions'
 import { MemoryRows } from '../components/MemoryRows'
+import { MuseumPanel } from '../components/panels/MuseumPanel'
+import { RoomPanel } from '../components/panels/RoomPanel'
 import { RoomList } from '../components/RoomList'
-import { EDITOR_FORM_ID, type EditorPanel } from '../types'
+import type { EditorPanel } from '../types'
 
 export default function StudioPage() {
   useDocumentTitle('Müze editörü')
@@ -57,9 +55,9 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
   const [confirmDelete, setConfirmDelete] = useState(false)
   const isSaving = useIsMutating() > 0
 
-  const updateMuseum = useUpdateMuseum(actorId, museum.id)
   const visibility = useSetMuseumVisibility(actorId, museum.id)
   const deleteMuseum = useDeleteMuseum(actorId)
+  const reorderRooms = useReorderExhibitions(actorId, museum.id)
 
   const room = museum.exhibitions.find((entry) => entry.id === selectedRoomId) ?? museum.exhibitions[0] ?? null
   const handleDirtyChange = useCallback((dirty: boolean) => setIsDirty(dirty), [])
@@ -69,6 +67,11 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
     setPanel(next)
   }
 
+  const selectRoom = (roomId: ID) => {
+    setSelectedRoomId(roomId)
+    if (panel?.type === 'room') openPanel({ type: 'room', id: roomId })
+  }
+
   const handlePublishChange = (isPublic: boolean) => {
     visibility.mutate(isPublic, {
       onSuccess: (updated) =>
@@ -76,6 +79,12 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
           ? toast.success('Müzen yayında.', { description: `${updated.slug} bağlantısı artık herkese açık.` })
           : toast.success('Müzen yayından kaldırıldı.', { description: 'Artık yalnızca sen görebilirsin.' }),
       onError: (error) => toast.error('Yayın durumu değiştirilemedi.', { description: errorMessage(error) }),
+    })
+  }
+
+  const handleReorder = (orderedIds: ID[]) => {
+    reorderRooms.mutate(orderedIds, {
+      onError: (error) => toast.error('Salonlar sıralanamadı.', { description: errorMessage(error) }),
     })
   }
 
@@ -90,7 +99,47 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
     })
   }
 
-  const inspectorTitle = panel?.type === 'museum' ? 'Müze bilgileri' : null
+  const panelRoom =
+    panel?.type === 'room' ? (museum.exhibitions.find((entry) => entry.id === panel.id) ?? null) : null
+
+  const renderInspector = () => {
+    const close = () => openPanel(null)
+    if (panel?.type === 'museum') {
+      return <MuseumPanel museum={museum} actorId={actorId} onClose={close} onDirtyChange={handleDirtyChange} />
+    }
+    if (panel?.type === 'newRoom' || (panel?.type === 'room' && panelRoom)) {
+      return (
+        <RoomPanel
+          actorId={actorId}
+          museumId={museum.id}
+          room={panelRoom}
+          onClose={close}
+          onDirtyChange={handleDirtyChange}
+          onCreated={(roomId) => {
+            setSelectedRoomId(roomId)
+            openPanel({ type: 'room', id: roomId })
+          }}
+          onDeleted={() => {
+            setSelectedRoomId(museum.exhibitions.find((entry) => entry.id !== panelRoom?.id)?.id ?? null)
+            openPanel(null)
+          }}
+        />
+      )
+    }
+    return (
+      <EditorInspector title={null} onClose={close}>
+        {null}
+      </EditorInspector>
+    )
+  }
+
+  const openRoomSettings = () => room && openPanel({ type: 'room', id: room.id })
+  const addRoomButton = (
+    <Button size="sm" onClick={() => openPanel({ type: 'newRoom' })}>
+      <Plus aria-hidden="true" />
+      Salon ekle
+    </Button>
+  )
 
   return (
     <div className="min-h-dvh bg-plaster">
@@ -108,46 +157,35 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
           museum={museum}
           onEditMuseum={() => openPanel({ type: 'museum' })}
           onDeleteMuseum={() => setConfirmDelete(true)}
-          rooms={<RoomList rooms={museum.exhibitions} selectedId={room?.id ?? null} onSelect={setSelectedRoomId} />}
+          rooms={
+            <RoomList
+              rooms={museum.exhibitions}
+              selectedId={room?.id ?? null}
+              onSelect={selectRoom}
+              onReorder={handleReorder}
+              onAdd={() => openPanel({ type: 'newRoom' })}
+            />
+          }
         />
-        <EditorCanvas room={room}>{room ? <MemoryRows memories={room.memories} /> : null}</EditorCanvas>
-        <EditorInspector
-          title={inspectorTitle}
-          onClose={() => openPanel(null)}
-          footer={
-            panel?.type === 'museum' ? (
-              <InspectorActions submitLabel="Bilgileri kaydet" pendingLabel="Kaydediliyor" isPending={updateMuseum.isPending} />
-            ) : null
+        <EditorCanvas
+          room={room}
+          emptyAction={addRoomButton}
+          tools={
+            <Button variant="ghost" size="sm" onClick={openRoomSettings}>
+              <SlidersHorizontal aria-hidden="true" />
+              Salon ayarları
+            </Button>
+          }
+          coverAction={
+            <Button variant="light" size="sm" onClick={openRoomSettings}>
+              <ImageIcon aria-hidden="true" />
+              Kapağı değiştir
+            </Button>
           }
         >
-          {panel?.type === 'museum' ? (
-            <>
-              {updateMuseum.isError ? (
-                <Alert tone="error" title={errorMessage(updateMuseum.error)} className="mb-4" />
-              ) : null}
-              <MuseumForm
-                key={museum.updatedAt}
-                id={EDITOR_FORM_ID}
-                defaultValues={{
-                  title: museum.title,
-                  description: museum.description,
-                  welcome: museum.welcome,
-                  category: museum.category,
-                  coverImage: museum.coverImage,
-                }}
-                onDirtyChange={handleDirtyChange}
-                onSubmit={(values) =>
-                  updateMuseum.mutate(values, {
-                    onSuccess: () => {
-                      setIsDirty(false)
-                      toast.success('Müze bilgileri kaydedildi.')
-                    },
-                  })
-                }
-              />
-            </>
-          ) : null}
-        </EditorInspector>
+          {room ? <MemoryRows memories={room.memories} /> : null}
+        </EditorCanvas>
+        {renderInspector()}
       </div>
 
       <ConfirmDialog
