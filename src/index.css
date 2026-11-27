@@ -1,0 +1,189 @@
+@import 'tailwindcss';
+@import './styles/fonts.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --breakpoint-sm: 40.0625rem;
+  --breakpoint-md: 52.1875rem;
+  --breakpoint-lg: 64.0625rem;
+  --breakpoint-xl: 75.0625rem;
+
+  --color-ivory: #f3efe7;
+  --color-paper: #fbf9f5;
+  --color-plaster: #e8e2d6;
+  --color-stone: #d6cec0;
+  --color-taupe: #a89e90;
+  --color-ash: #6b645c;
+  --color-charcoal: #24211f;
+  --color-burgundy: #6e2232;
+  --color-burgundy-deep: #4e1622;
+  --color-burgundy-tint: #f1e3e3;
+  --color-burgundy-soft: #e9b9c2;
+  --color-verdigris: #3f4c4a;
+  --color-sage: #c9cdbf;
+  --color-brass: #b08d57;
+  --color-success: #3d6b4f;
+  --color-success-tint: #e3ece4;
+  --color-danger: #a3342c;
+  --color-danger-tint: #f6e2de;
+
+  --color-room-ivory: #eee8dd;
+  --color-room-burgundy: #5a1f2a;
+  --color-room-verdigris: #2f3b3a;
+  --color-room-sage: #c4c9ba;
+  --color-room-ochre: #d9b98a;
+
+  --font-display: 'Crimson Text', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: var(--font-ui);
+  --font-serif: var(--font-display);
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1rem;
+  --text-base--line-height: 1.55;
+  --text-md: 1.125rem;
+  --text-md--line-height: 1.5;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.45;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.15;
+  --text-2xl: 2.25rem;
+  --text-2xl--line-height: 1.1;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 1.08;
+  --text-4xl: 4rem;
+  --text-4xl--line-height: 1;
+  --text-5xl: 5.5rem;
+  --text-5xl--line-height: 0.96;
+
+  --spacing: 4px;
+
+  --radius-frame: 2px;
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-pill: 999px;
+
+  --shadow-hang: 0 22px 34px -20px rgba(36, 33, 31, 0.55), 0 2px 4px rgba(36, 33, 31, 0.08);
+  --shadow-hang-lift: 0 34px 44px -22px rgba(36, 33, 31, 0.6), 0 2px 4px rgba(36, 33, 31, 0.08);
+  --shadow-float: 0 18px 50px -12px rgba(36, 33, 31, 0.28);
+  --shadow-inset: inset 0 0 0 1px rgba(36, 33, 31, 0.08);
+  --shadow-spot: 0 40px 60px -30px rgba(0, 0, 0, 0.7), 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-halo: 0 0 0 3px rgba(110, 34, 50, 0.14);
+
+  --ease-gallery: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-quick: 160ms;
+  --duration-room: 520ms;
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-room-in: room-in var(--duration-room) var(--ease-gallery) both;
+  --animate-fade-up: fade-up var(--duration-room) var(--ease-gallery) both;
+
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @keyframes room-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+@utility bleed {
+  margin-inline: calc(clamp(20px, 4vw, 56px) * -1);
+}
+
+@utility gutter-x {
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-burgundy-tint);
+    color: var(--color-charcoal);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
