@@ -21,8 +21,8 @@ Son güncelleme: 2026-11-27
 | 6 — Kimlik doğrulama | `feature/auth` | Tamamlandı, merge edildi, branch silindi |
 | 7 — Müze yönetimi | `feature/museum-management` | Tamamlandı, merge edildi, branch silindi |
 | 8 — Salon yönetimi | `feature/exhibition-management` | Tamamlandı, merge edildi, branch silindi |
-| 9 — Anılar | `feature/memories` | Tamamlandı (merge aşamasında) |
-| 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Bekliyor |
+| 9 — Anılar | `feature/memories` | Tamamlandı, merge edildi, branch silindi |
+| 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Tamamlandı (merge aşamasında) |
 | 11 — Keşfet | `feature/explore` | Bekliyor |
 | 12 — Profil | `feature/profile` | Bekliyor |
 | 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Bekliyor |
@@ -42,13 +42,15 @@ Son güncelleme: 2026-11-27
 
 - **Anılar:** anı ekleme, düzenleme, onaylı silme, görsel (hazır kütüphane, dosya seçme, sürükle-bırak alanı doğrudan yeni anı açar), ay/yıl tarihi (gelecek tarih engellenir), yer, salon değiştirme (taşıma), duvar etiketi (280 karakter), görsel alt metni, öne çıkarma, salon içi sürükle-bırak sıralama. Gerçek tarayıcıda gerçek bir JPG yüklendi: 1600 px JPEG'e dönüştürülüp kaydedildi. Brifteki anı "kategorisi", tasarıma uygun olarak anının ait olduğu salon ile karşılanır.
 
+- **Ziyaretçi deneyimi:** müze sayfası (kapak ve bilgi kartı, beğen/paylaş/düzenle, karşılama ve kat planı, duvar renkli salon bantları, öne çıkan anı, dönüm noktaları, başarılar/hedefler/öğrenme, salon filtreli galeri, lightbox, ziyaretçi defteri, oturum başına bir ziyaret sayımı, gizli müzede 404) ve tam ekran sergi salonu (520 ms duvar rengi geçişi, ilerleme göstergesi, büyük eser ve duvar etiketi, ok tuşları, küçük resim şeridi, salon zaman çizgisi, salonlar arası geçiş, boş salon durumu). Lightbox kapandığında odak tetikleyen butona döner. Üç kırılımda tarayıcıda doğrulandı.
+
 ## Sıradaki aşama
 
-Faz 10 — Ziyaretçi deneyimi (`feature/visitor-experience`): müze sayfası (kapak, karşılama, salon planı, salon bantları, öne çıkan anı, zaman çizgisi, galeri + lightbox, ziyaretçi defteri) ve tam ekran sergi salonu sayfası.
+Faz 11 — Keşfet (`feature/explore`): arama, kategori filtreleri (sayılarla), sıralama menüsü, haftanın müzesi, yeni açılanlar, popüler salonlar, sonuç yok ve yükleniyor durumları.
 
 ## Geçici olarak eksik bağlantılar
 
-Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösterir: `/m/:slug` (Faz 10), `/explore` (Faz 11), `/profile` (Faz 12).
+Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösterir: `/explore` (Faz 11), `/profile` ve `/u/:username` (Faz 12).
 
 ## Son test sonuçları
 
@@ -56,7 +58,7 @@ Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösteri
 |---|---|
 | `npm run typecheck` | Geçti |
 | `npm run lint` | Geçti (0 uyarı) |
-| `npm test` | 58/58 test geçti |
+| `npm test` | 70/70 test geçti |
 | `npm run build` | Geçti (sayfalar tembel yüklenen ayrı parçalar) |
 | Tarayıcı doğrulaması | Landing ve 404: 3 kırılımda sorun yok (Playwright + Chrome, geçici betik) |
 

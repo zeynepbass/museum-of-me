@@ -6,7 +6,7 @@ import { ImageDropzone } from '@/components/molecules/ImageDropzone'
 import { Button } from '@/components/ui/button'
 import { useImageUpload } from '@/hooks/useImageUpload'
 import { cn } from '@/lib/cn'
-import { altFromFileName } from '@/lib/images'
+import { altFromFileName, thumbnailSrc } from '@/lib/images'
 import { IMAGE_LIBRARY } from '@/lib/imageLibrary'
 
 type ImagePickerProps = {
@@ -98,7 +98,7 @@ export function ImagePicker({ label, value, onChange, error, aspect = 'cover' }:
                     selected ? 'border-burgundy' : 'border-transparent opacity-80 hover:opacity-100',
                   )}
                 >
-                  <img src={image.src.replace('.jpg', '-800.jpg')} alt="" loading="lazy" className="size-full object-cover" />
+                  <img src={thumbnailSrc(image.src)} alt="" loading="lazy" className="size-full object-cover" />
                   {selected ? (
                     <span className="absolute top-1 right-1 rounded-full bg-burgundy p-0.5 text-paper">
                       <Check className="size-3" aria-hidden="true" />

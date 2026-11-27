@@ -20,6 +20,7 @@ export const routes: RouteObject[] = [
         element: <PublicLayout />,
         children: [
           { index: true, lazy: page(() => import('@/features/landing/pages/LandingPage')) },
+          { path: 'm/:slug', lazy: page(() => import('@/features/museum/pages/MuseumPage')) },
           {
             element: <RequireAuth />,
             children: [{ path: 'my-museum', lazy: page(() => import('@/features/museum/pages/MyMuseumRedirect')) }],
@@ -42,6 +43,7 @@ export const routes: RouteObject[] = [
           { path: 'studio/new', lazy: page(() => import('@/features/studio/pages/CreateMuseumPage')) },
         ],
       },
+      { path: 'm/:slug/rooms/:roomId', lazy: page(() => import('@/features/exhibition/pages/ExhibitionPage')) },
       { path: 'reset-password', lazy: page(() => import('@/features/auth/pages/ResetPasswordPage')) },
     ],
   },
