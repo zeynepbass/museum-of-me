@@ -5,6 +5,6 @@ export type EditorPanel =
   | { type: 'room'; id: ID }
   | { type: 'newRoom' }
   | { type: 'memory'; id: ID }
-  | { type: 'newMemory' }
+  | { type: 'newMemory'; image?: string; imageAlt?: string }
 
 export const EDITOR_FORM_ID = 'editor-form'

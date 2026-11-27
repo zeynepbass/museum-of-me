@@ -59,3 +59,7 @@ export function toMonthInputValue(isoDate: string): string {
 export function fromMonthInputValue(value: string): string {
   return `${value}-01`
 }
+
+export function currentMonthInputValue(): string {
+  return new Date().toISOString().slice(0, 7)
+}
