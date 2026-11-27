@@ -1,10 +1,12 @@
 import { Check, ImageIcon, Upload } from 'lucide-react'
-import { useCallback, useId, useRef, useState, type DragEvent } from 'react'
+import { useCallback, useId, useRef, useState } from 'react'
 import { Spinner } from '@/components/atoms/Spinner'
 import { ResponsiveImage } from '@/components/atoms/ResponsiveImage'
+import { ImageDropzone } from '@/components/molecules/ImageDropzone'
 import { Button } from '@/components/ui/button'
 import { useImageUpload } from '@/hooks/useImageUpload'
 import { cn } from '@/lib/cn'
+import { altFromFileName } from '@/lib/images'
 import { IMAGE_LIBRARY } from '@/lib/imageLibrary'
 
 type ImagePickerProps = {
@@ -20,19 +22,12 @@ export function ImagePicker({ label, value, onChange, error, aspect = 'cover' }:
   const libraryId = useId()
   const errorId = useId()
   const [showLibrary, setShowLibrary] = useState(false)
-  const [isDragging, setIsDragging] = useState(false)
   const handleReady = useCallback(
-    (dataUrl: string, file: File) => onChange(dataUrl, file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ')),
+    (dataUrl: string, file: File) => onChange(dataUrl, altFromFileName(file.name)),
     [onChange],
   )
   const { upload, isProcessing, error: uploadError } = useImageUpload(handleReady)
   const message = uploadError ?? error
-
-  const handleDrop = (event: DragEvent<HTMLButtonElement>) => {
-    event.preventDefault()
-    setIsDragging(false)
-    void upload(event.dataTransfer.files[0])
-  }
 
   return (
     <fieldset className="m-0 grid min-w-0 gap-3 border-0 p-0" aria-describedby={message ? errorId : undefined}>
@@ -53,24 +48,7 @@ export function ImagePicker({ label, value, onChange, error, aspect = 'cover' }:
           </Button>
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={() => inputRef.current?.click()}
-          onDragOver={(event) => {
-            event.preventDefault()
-            setIsDragging(true)
-          }}
-          onDragLeave={() => setIsDragging(false)}
-          onDrop={handleDrop}
-          className={cn(
-            'grid w-full justify-items-center gap-1.5 rounded-panel border-[1.5px] border-dashed px-6 py-12 text-sm text-ash transition-colors',
-            isDragging ? 'border-burgundy bg-burgundy-tint' : 'border-taupe hover:bg-paper',
-          )}
-        >
-          {isProcessing ? <Spinner className="size-7 text-burgundy" /> : <Upload className="size-7 text-burgundy" aria-hidden="true" />}
-          <b className="font-medium text-charcoal">Görseli buraya bırak</b>
-          <span className="text-xs">ya da bilgisayarından seç · JPG, PNG veya WEBP, en fazla 10 MB</span>
-        </button>
+        <ImageDropzone onFile={(file) => void upload(file)} isProcessing={isProcessing} />
       )}
 
       <input
