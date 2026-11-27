@@ -22,8 +22,8 @@ Son güncelleme: 2026-11-27
 | 7 — Müze yönetimi | `feature/museum-management` | Tamamlandı, merge edildi, branch silindi |
 | 8 — Salon yönetimi | `feature/exhibition-management` | Tamamlandı, merge edildi, branch silindi |
 | 9 — Anılar | `feature/memories` | Tamamlandı, merge edildi, branch silindi |
-| 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Tamamlandı (merge aşamasında) |
-| 11 — Keşfet | `feature/explore` | Bekliyor |
+| 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Tamamlandı, merge edildi, branch silindi |
+| 11 — Keşfet | `feature/explore` | Tamamlandı (merge aşamasında) |
 | 12 — Profil | `feature/profile` | Bekliyor |
 | 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Bekliyor |
 | 14 — Dokümantasyon ve lisans | `feature/documentation` | Bekliyor |
@@ -44,13 +44,15 @@ Son güncelleme: 2026-11-27
 
 - **Ziyaretçi deneyimi:** müze sayfası (kapak ve bilgi kartı, beğen/paylaş/düzenle, karşılama ve kat planı, duvar renkli salon bantları, öne çıkan anı, dönüm noktaları, başarılar/hedefler/öğrenme, salon filtreli galeri, lightbox, ziyaretçi defteri, oturum başına bir ziyaret sayımı, gizli müzede 404) ve tam ekran sergi salonu (520 ms duvar rengi geçişi, ilerleme göstergesi, büyük eser ve duvar etiketi, ok tuşları, küçük resim şeridi, salon zaman çizgisi, salonlar arası geçiş, boş salon durumu). Lightbox kapandığında odak tetikleyen butona döner. Üç kırılımda tarayıcıda doğrulandı.
 
+- **Keşfet:** müze adı/açıklaması, salon başlığı ve sahip adına göre arama (250 ms gecikmeli), sayılı kategori çipleri, sıralama menüsü (ziyaret, yeni, beğeni, salon sayısı), tüm durum URL'de (`?q=&kategori=&sirala=`), haftanın müzesi, yeni açılanlar (mobilde yatay şerit), popüler salonlar, tüm müzeler, sonuç yok + "Filtreleri temizle", iskelet yükleme durumları.
+
 ## Sıradaki aşama
 
-Faz 11 — Keşfet (`feature/explore`): arama, kategori filtreleri (sayılarla), sıralama menüsü, haftanın müzesi, yeni açılanlar, popüler salonlar, sonuç yok ve yükleniyor durumları.
+Faz 12 — Profil (`feature/profile`): kendi profilin (`/profile`), ziyaretçi görünümü (`/u/:username`), müzem kartı, yayındaki sergiler, profil düzenleme formu, çıkış.
 
 ## Geçici olarak eksik bağlantılar
 
-Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösterir: `/explore` (Faz 11), `/profile` ve `/u/:username` (Faz 12).
+Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösterir: `/profile` ve `/u/:username` (Faz 12).
 
 ## Son test sonuçları
 
@@ -58,7 +60,7 @@ Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösteri
 |---|---|
 | `npm run typecheck` | Geçti |
 | `npm run lint` | Geçti (0 uyarı) |
-| `npm test` | 70/70 test geçti |
+| `npm test` | 74/74 test geçti |
 | `npm run build` | Geçti (sayfalar tembel yüklenen ayrı parçalar) |
 | Tarayıcı doğrulaması | Landing ve 404: 3 kırılımda sorun yok (Playwright + Chrome, geçici betik) |
 

@@ -21,6 +21,7 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, lazy: page(() => import('@/features/landing/pages/LandingPage')) },
           { path: 'm/:slug', lazy: page(() => import('@/features/museum/pages/MuseumPage')) },
+          { path: 'explore', lazy: page(() => import('@/features/explore/pages/ExplorePage')) },
           {
             element: <RequireAuth />,
             children: [{ path: 'my-museum', lazy: page(() => import('@/features/museum/pages/MyMuseumRedirect')) }],
