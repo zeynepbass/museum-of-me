@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { paths } from '@/app/router/paths'
 import { useCurrentUser } from '@/features/auth/api/authQueries'
 import { useReorderExhibitions } from '@/features/exhibition/api/exhibitionMutations'
+import { useReorderMemories } from '@/features/memories/api/memoryMutations'
 import { useDeleteMuseum, useSetMuseumVisibility } from '@/features/museum/api/museumMutations'
 import { useOwnedMuseum } from '@/features/museum/api/museumQueries'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
@@ -20,7 +21,9 @@ import { EditorCanvas } from '../components/EditorCanvas'
 import { EditorInspector } from '../components/EditorInspector'
 import { EditorSidebar } from '../components/EditorSidebar'
 import { EditorTopBar } from '../components/EditorTopBar'
+import { MemoryDropzone } from '../components/MemoryDropzone'
 import { MemoryRows } from '../components/MemoryRows'
+import { MemoryPanel } from '../components/panels/MemoryPanel'
 import { MuseumPanel } from '../components/panels/MuseumPanel'
 import { RoomPanel } from '../components/panels/RoomPanel'
 import { RoomList } from '../components/RoomList'
@@ -58,6 +61,7 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
   const visibility = useSetMuseumVisibility(actorId, museum.id)
   const deleteMuseum = useDeleteMuseum(actorId)
   const reorderRooms = useReorderExhibitions(actorId, museum.id)
+  const reorderMemories = useReorderMemories(actorId)
 
   const room = museum.exhibitions.find((entry) => entry.id === selectedRoomId) ?? museum.exhibitions[0] ?? null
   const handleDirtyChange = useCallback((dirty: boolean) => setIsDirty(dirty), [])
@@ -88,6 +92,14 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
     })
   }
 
+  const handleMemoryReorder = (orderedIds: ID[]) => {
+    if (!room) return
+    reorderMemories.mutate(
+      { exhibitionId: room.id, orderedIds },
+      { onError: (error) => toast.error('Anılar sıralanamadı.', { description: errorMessage(error) }) },
+    )
+  }
+
   const handleDelete = () => {
     deleteMuseum.mutate(museum.id, {
       onSuccess: () => {
@@ -102,8 +114,26 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
   const panelRoom =
     panel?.type === 'room' ? (museum.exhibitions.find((entry) => entry.id === panel.id) ?? null) : null
 
+  const allMemories = museum.exhibitions.flatMap((entry) => entry.memories)
+  const panelMemory = panel?.type === 'memory' ? (allMemories.find((entry) => entry.id === panel.id) ?? null) : null
+
   const renderInspector = () => {
     const close = () => openPanel(null)
+    if (room && (panel?.type === 'newMemory' || (panel?.type === 'memory' && panelMemory))) {
+      return (
+        <MemoryPanel
+          actorId={actorId}
+          rooms={museum.exhibitions}
+          memory={panelMemory}
+          defaultRoomId={room.id}
+          initialImage={panel.type === 'newMemory' && panel.image ? { src: panel.image, alt: panel.imageAlt ?? '' } : undefined}
+          onClose={close}
+          onDirtyChange={handleDirtyChange}
+          onSaved={(saved) => openPanel({ type: 'memory', id: saved.id })}
+          onDeleted={close}
+        />
+      )
+    }
     if (panel?.type === 'museum') {
       return <MuseumPanel museum={museum} actorId={actorId} onClose={close} onDirtyChange={handleDirtyChange} />
     }
@@ -171,10 +201,16 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
           room={room}
           emptyAction={addRoomButton}
           tools={
-            <Button variant="ghost" size="sm" onClick={openRoomSettings}>
-              <SlidersHorizontal aria-hidden="true" />
-              Salon ayarları
-            </Button>
+            <>
+              <Button variant="ghost" size="sm" onClick={openRoomSettings}>
+                <SlidersHorizontal aria-hidden="true" />
+                Salon ayarları
+              </Button>
+              <Button variant="dark" size="sm" onClick={() => openPanel({ type: 'newMemory' })}>
+                <Plus aria-hidden="true" />
+                Anı ekle
+              </Button>
+            </>
           }
           coverAction={
             <Button variant="light" size="sm" onClick={openRoomSettings}>
@@ -183,7 +219,20 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
             </Button>
           }
         >
-          {room ? <MemoryRows memories={room.memories} /> : null}
+          {room ? (
+            <>
+              <MemoryRows
+                memories={room.memories}
+                selectedId={panelMemory?.id ?? null}
+                onEdit={(memoryId) => openPanel({ type: 'memory', id: memoryId })}
+                onReorder={handleMemoryReorder}
+              />
+              {room.memories.length === 0 ? (
+                <p className="my-5 text-center font-display text-lg">Bu salonun duvarları boş. İlk anını ekle.</p>
+              ) : null}
+              <MemoryDropzone onImageReady={(src, alt) => openPanel({ type: 'newMemory', image: src, imageAlt: alt })} />
+            </>
+          ) : null}
         </EditorCanvas>
         {renderInspector()}
       </div>
