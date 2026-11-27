@@ -8,6 +8,7 @@ export const paths = {
   studio: '/studio',
   studioNew: '/studio/new',
   profile: '/profile',
+  myMuseum: '/my-museum',
   museum: (slug: string) => `/m/${slug}`,
   exhibition: (slug: string, exhibitionId: string) => `/m/${slug}/rooms/${exhibitionId}`,
   publicProfile: (username: string) => `/u/${username}`,
