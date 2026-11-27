@@ -23,8 +23,8 @@ Son güncelleme: 2026-11-27
 | 8 — Salon yönetimi | `feature/exhibition-management` | Tamamlandı, merge edildi, branch silindi |
 | 9 — Anılar | `feature/memories` | Tamamlandı, merge edildi, branch silindi |
 | 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Tamamlandı, merge edildi, branch silindi |
-| 11 — Keşfet | `feature/explore` | Tamamlandı (merge aşamasında) |
-| 12 — Profil | `feature/profile` | Bekliyor |
+| 11 — Keşfet | `feature/explore` | Tamamlandı, merge edildi, branch silindi |
+| 12 — Profil | `feature/profile` | Tamamlandı (merge aşamasında) |
 | 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Bekliyor |
 | 14 — Dokümantasyon ve lisans | `feature/documentation` | Bekliyor |
 
@@ -46,13 +46,19 @@ Son güncelleme: 2026-11-27
 
 - **Keşfet:** müze adı/açıklaması, salon başlığı ve sahip adına göre arama (250 ms gecikmeli), sayılı kategori çipleri, sıralama menüsü (ziyaret, yeni, beğeni, salon sayısı), tüm durum URL'de (`?q=&kategori=&sirala=`), haftanın müzesi, yeni açılanlar (mobilde yatay şerit), popüler salonlar, tüm müzeler, sonuç yok + "Filtreleri temizle", iskelet yükleme durumları.
 
+- **Profil:** kendi profil sayfası (çerçeveli portre, biyografi, sosyal bağlantılar, istatistikler, müzem kartı, yayındaki sergiler, çıkış), ziyaretçi görünümü (`/u/:username`; gizli müze gösterilmez), profil düzenleme formu (fotoğraf yükleme/kaldırma, ad, kullanıcı adı doğrulaması, biyografi, konum, Instagram, web sitesi). Lucide'nin yeni sürümünde marka ikonu olmadığı için Instagram ikonu Lucide çizgi diliyle küçük bir SVG bileşeni olarak eklendi.
+
 ## Sıradaki aşama
 
-Faz 12 — Profil (`feature/profile`): kendi profilin (`/profile`), ziyaretçi görünümü (`/u/:username`), müzem kartı, yayındaki sergiler, profil düzenleme formu, çıkış.
+Faz 13 — Responsive ve erişilebilirlik denetimi (`feature/responsive-accessibility`): tüm rotaların üç kırılımda taranması, klavye ile gezinme, odak sırası, kontrast ve `prefers-reduced-motion` kontrolü.
 
 ## Geçici olarak eksik bağlantılar
 
-Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösterir: `/profile` ve `/u/:username` (Faz 12).
+Tüm rotalar uygulandı; eksik bağlantı yok.
+
+## Tasarım klasörü hakkında not
+
+2026-11-27 23:11–23:23 arasında `~/Desktop/design` klasörünün içeriği başka bir ürünün ("RABBIT HOLE", bilgi haritalama platformu) tasarım paketiyle değiştirildi. MUSEUM OF ME'nin orijinal tasarım dosyaları artık o konumda bulunmuyor. Bu proje etkilenmedi: orijinal görseller (`public/images`) ve fontlar (`src/assets/fonts`) Faz 3–4'te kopyalanmıştı, tasarım token'ları ve ekran ölçüleri koda aktarılmıştı. Yeni paket bu projede kullanılmadı ve klasöre dokunulmadı.
 
 ## Son test sonuçları
 
@@ -60,7 +66,7 @@ Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösteri
 |---|---|
 | `npm run typecheck` | Geçti |
 | `npm run lint` | Geçti (0 uyarı) |
-| `npm test` | 74/74 test geçti |
+| `npm test` | 83/83 test geçti |
 | `npm run build` | Geçti (sayfalar tembel yüklenen ayrı parçalar) |
 | Tarayıcı doğrulaması | Landing ve 404: 3 kırılımda sorun yok (Playwright + Chrome, geçici betik) |
 
