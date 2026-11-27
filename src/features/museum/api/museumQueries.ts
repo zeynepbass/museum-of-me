@@ -39,3 +39,11 @@ export function useMuseum(slug: string, viewerId: ID | null) {
     retry: false,
   })
 }
+
+export function useOwnedMuseum(userId: ID | null) {
+  return useQuery({
+    queryKey: museumKeys.owned(userId ?? ''),
+    queryFn: () => museumService.getByOwner(userId ?? ''),
+    enabled: Boolean(userId),
+  })
+}
