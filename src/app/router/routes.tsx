@@ -22,9 +22,13 @@ export const routes: RouteObject[] = [
           { index: true, lazy: page(() => import('@/features/landing/pages/LandingPage')) },
           { path: 'm/:slug', lazy: page(() => import('@/features/museum/pages/MuseumPage')) },
           { path: 'explore', lazy: page(() => import('@/features/explore/pages/ExplorePage')) },
+          { path: 'u/:username', lazy: page(() => import('@/features/profile/pages/PublicProfilePage')) },
           {
             element: <RequireAuth />,
-            children: [{ path: 'my-museum', lazy: page(() => import('@/features/museum/pages/MyMuseumRedirect')) }],
+            children: [
+              { path: 'my-museum', lazy: page(() => import('@/features/museum/pages/MyMuseumRedirect')) },
+              { path: 'profile', lazy: page(() => import('@/features/profile/pages/ProfilePage')) },
+            ],
           },
           { path: '*', lazy: page(() => import('@/app/pages/NotFoundPage')) },
         ],
