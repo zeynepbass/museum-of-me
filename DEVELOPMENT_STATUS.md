@@ -17,8 +17,8 @@ Son güncelleme: 2026-11-27
 | 3 — Proje kurulumu | `feature/project-setup` | Tamamlandı, `main`'e merge edildi, branch silindi |
 | 4 — Tasarım sistemi | `feature/design-system` | Tamamlandı, merge edildi, branch silindi |
 | 4b — Veri katmanı | `feature/data-layer` | Tamamlandı, merge edildi, branch silindi |
-| 5 — Landing | `feature/landing-page` | Tamamlandı (merge aşamasında) |
-| 6 — Kimlik doğrulama | `feature/auth` | Bekliyor |
+| 5 — Landing | `feature/landing-page` | Tamamlandı, merge edildi, branch silindi |
+| 6 — Kimlik doğrulama | `feature/auth` | Tamamlandı (merge aşamasında) |
 | 7 — Müze yönetimi | `feature/museum-management` | Bekliyor |
 | 8 — Salon yönetimi | `feature/exhibition-management` | Bekliyor |
 | 9 — Anılar | `feature/memories` | Bekliyor |
@@ -34,9 +34,15 @@ Son güncelleme: 2026-11-27
 - **Veri katmanı:** `src/data/seed.ts` (8 kurgusal müze), IndexedDB tabanlı mock servisler (auth, müze, salon, anı, ziyaretçi defteri, profil, görsel). Sahiplik kontrolleri ve zincirleme silme testlerle doğrulandı.
 - **Landing:** hero duvarı, salon planlı önizleme, öne çıkan müzeler, nasıl çalışır, özellikler, kategori filtreli keşif, CTA, footer, mobil menü, 404. Masaüstü/tablet/mobil tarayıcıda doğrulandı; konsol hatası, kırık görsel ve yatay taşma yok.
 
+- **Kimlik doğrulama (mock):** giriş, kayıt, şifremi unuttum, yeni şifre, çıkış; Zod doğrulama, şifre gücü, "Beni hatırla" (localStorage / sessionStorage), korumalı ve misafir rotaları, hesap menüsü, mobil sekme çubuğu. Sıfırlama e-postası gönderilmez; bağlantı ekranda "Demo sürümü" notuyla gösterilir. Tarayıcıda uçtan uca doğrulandı.
+
 ## Sıradaki aşama
 
-Faz 6 — Kimlik doğrulama (`feature/auth`): oturum deposu, giriş/kayıt/şifre sıfırlama sayfaları, korumalı rotalar, uygulama menüsü ve mobil sekme çubuğu.
+Faz 7 — Müze yönetimi (`feature/museum-management`): müze oluşturma, editör kabuğu, müze bilgilerini düzenleme, kapak, yayınla/yayından kaldır, müzeyi silme.
+
+## Geçici olarak eksik bağlantılar
+
+Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösterir: `/m/:slug` (Faz 10), `/studio` ve `/studio/new` (Faz 7), `/explore` (Faz 11), `/profile` (Faz 12).
 
 ## Son test sonuçları
 
@@ -44,7 +50,7 @@ Faz 6 — Kimlik doğrulama (`feature/auth`): oturum deposu, giriş/kayıt/şifr
 |---|---|
 | `npm run typecheck` | Geçti |
 | `npm run lint` | Geçti (0 uyarı) |
-| `npm test` | 30/30 test geçti |
+| `npm test` | 39/39 test geçti |
 | `npm run build` | Geçti (sayfalar tembel yüklenen ayrı parçalar) |
 | Tarayıcı doğrulaması | Landing ve 404: 3 kırılımda sorun yok (Playwright + Chrome, geçici betik) |
 
