@@ -19,8 +19,8 @@ Son güncelleme: 2026-11-27
 | 4b — Veri katmanı | `feature/data-layer` | Tamamlandı, merge edildi, branch silindi |
 | 5 — Landing | `feature/landing-page` | Tamamlandı, merge edildi, branch silindi |
 | 6 — Kimlik doğrulama | `feature/auth` | Tamamlandı, merge edildi, branch silindi |
-| 7 — Müze yönetimi | `feature/museum-management` | Tamamlandı (merge aşamasında) |
-| 8 — Salon yönetimi | `feature/exhibition-management` | Bekliyor |
+| 7 — Müze yönetimi | `feature/museum-management` | Tamamlandı, merge edildi, branch silindi |
+| 8 — Salon yönetimi | `feature/exhibition-management` | Tamamlandı (merge aşamasında) |
 | 9 — Anılar | `feature/memories` | Bekliyor |
 | 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Bekliyor |
 | 11 — Keşfet | `feature/explore` | Bekliyor |
@@ -38,9 +38,11 @@ Son güncelleme: 2026-11-27
 
 - **Müze yönetimi:** müze oluşturma sayfası (hesap başına bir müze), üç sütunlu editör kabuğu (üst çubuk, yapı paneli, tuval, düzenleyici; mobilde alttan açılan sayfa), müze bilgileri formu, kapak seçici (hazır görseller, dosya seçme, sürükle-bırak; tarayıcıda 1600 px'e küçültülür), yayınla/yayından kaldır, onaylı müze silme. Türkçe iyelik/yönelme ekleri için yardımcı eklendi.
 
+- **Salon yönetimi:** salon ekleme, düzenleme, onaylı silme (anılarla birlikte), beş duvar rengi, isteğe bağlı kapak, `@dnd-kit` ile fare/dokunmatik/klavye sıralama (Türkçe ekran okuyucu duyuruları, iyimser güncelleme ve hata durumunda geri alma). Klavye ve fare sıralaması gerçek tarayıcıda denendi; sıralama yeniden yüklemeden sonra korunuyor.
+
 ## Sıradaki aşama
 
-Faz 8 — Salon yönetimi (`feature/exhibition-management`): salon ekleme, düzenleme, silme, duvar rengi, kapak ve sürükle-bırak sıralama.
+Faz 9 — Anılar (`feature/memories`): anı ekleme, düzenleme, silme, görsel yükleme, tarih, yer, salon değiştirme, öne çıkarma ve sıralama.
 
 ## Geçici olarak eksik bağlantılar
 
@@ -52,7 +54,7 @@ Sonraki fazlarda eklenecek rotalar şu an tasarlanmış 404 sayfasını gösteri
 |---|---|
 | `npm run typecheck` | Geçti |
 | `npm run lint` | Geçti (0 uyarı) |
-| `npm test` | 46/46 test geçti |
+| `npm test` | 52/52 test geçti |
 | `npm run build` | Geçti (sayfalar tembel yüklenen ayrı parçalar) |
 | Tarayıcı doğrulaması | Landing ve 404: 3 kırılımda sorun yok (Playwright + Chrome, geçici betik) |
 
