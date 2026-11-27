@@ -35,6 +35,13 @@ export const routes: RouteObject[] = [
           { path: 'forgot-password', lazy: page(() => import('@/features/auth/pages/ForgotPasswordPage')) },
         ],
       },
+      {
+        element: <RequireAuth />,
+        children: [
+          { path: 'studio', lazy: page(() => import('@/features/studio/pages/StudioPage')) },
+          { path: 'studio/new', lazy: page(() => import('@/features/studio/pages/CreateMuseumPage')) },
+        ],
+      },
       { path: 'reset-password', lazy: page(() => import('@/features/auth/pages/ResetPasswordPage')) },
     ],
   },

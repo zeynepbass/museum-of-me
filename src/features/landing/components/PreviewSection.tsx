@@ -3,12 +3,12 @@ import { FloorPlan } from '@/components/organisms/FloorPlan'
 import { paths } from '@/app/router/paths'
 import { useMuseum } from '@/features/museum/api/museumQueries'
 import { EXAMPLE_MUSEUM_SLUG } from '@/lib/constants'
+import { firstName, withGenitive } from '@/utils/turkish'
 import { previewImage } from '../content'
 
 export function PreviewSection() {
   const { data: museum } = useMuseum(EXAMPLE_MUSEUM_SLUG, null)
   const rooms = museum?.exhibitions.map((room) => ({ ...room, memoryCount: room.memories.length })) ?? []
-  const firstName = museum?.owner.fullName.split(' ')[0]
 
   return (
     <section aria-labelledby="preview-title" className="relative overflow-hidden bg-room-burgundy lg:h-[680px]">
@@ -35,7 +35,7 @@ export function PreviewSection() {
         {museum && rooms.length > 0 ? (
           <FloorPlan
             variant="compact"
-            title={`${firstName}'in Müzesi · Salon planı`}
+            title={`${withGenitive(firstName(museum.owner.fullName))} Müzesi · Salon planı`}
             label={`${museum.owner.fullName} adlı kullanıcının müzesinin salon planı`}
             rooms={rooms}
             currentId={rooms[1]?.id}

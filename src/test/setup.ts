@@ -11,6 +11,17 @@ class ResizeObserverStub {
 
 globalThis.ResizeObserver ??= ResizeObserverStub
 
+window.matchMedia ??= (query: string) => ({
+  matches: false,
+  media: query,
+  onchange: null,
+  addEventListener: () => {},
+  removeEventListener: () => {},
+  addListener: () => {},
+  removeListener: () => {},
+  dispatchEvent: () => false,
+})
+
 afterEach(() => {
   cleanup()
 })

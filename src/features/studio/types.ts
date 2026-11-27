@@ -1,0 +1,5 @@
+import type { ID } from '@/types/domain'
+
+export type EditorPanel = { type: 'museum' } | { type: 'room'; id: ID } | { type: 'memory'; id: ID } | { type: 'newMemory' }
+
+export const EDITOR_FORM_ID = 'editor-form'
