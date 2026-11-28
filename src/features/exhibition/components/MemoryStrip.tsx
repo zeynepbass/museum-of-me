@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn'
+import type { WallTheme } from '@/lib/wallColors'
 import { thumbnailSrc } from '@/lib/images'
 import type { ID, Memory } from '@/types/domain'
 import { formatYear } from '@/utils/format'
@@ -6,11 +7,12 @@ import { formatYear } from '@/utils/format'
 type MemoryStripProps = {
   memories: Memory[]
   currentId: ID
-  isDark: boolean
+  theme: WallTheme
   onSelect: (memoryId: ID) => void
 }
 
-export function MemoryStrip({ memories, currentId, isDark, onSelect }: MemoryStripProps) {
+export function MemoryStrip({ memories, currentId, theme, onSelect }: MemoryStripProps) {
+  const isDark = theme.isDark
   return (
     <section aria-label="Salondaki anılar" className="shell">
       <ol className="mt-12 flex gap-3 overflow-x-auto pb-2 scrollbar-none">

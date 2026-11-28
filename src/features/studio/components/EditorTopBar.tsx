@@ -45,7 +45,7 @@ export function EditorTopBar({
             Kaydediliyor
           </span>
         ) : isDirty ? (
-          <span className="text-brass">Kaydedilmemiş değişiklikler var</span>
+          <span className="text-brass-ink">Kaydedilmemiş değişiklikler var</span>
         ) : (
           <span className="inline-flex items-center gap-1.5 text-success">
             <Check className="size-4" aria-hidden="true" />

@@ -6,7 +6,7 @@ import { toRoman } from '@/utils/roman'
 
 const GOAL_STATES: Record<GoalStatus, { label: string; icon: typeof Check; className: string }> = {
   done: { label: 'Gerçekleşti', icon: Check, className: 'text-success' },
-  inProgress: { label: 'Yolda', icon: LoaderCircle, className: 'text-brass' },
+  inProgress: { label: 'Yolda', icon: LoaderCircle, className: 'text-brass-ink' },
   dream: { label: 'Hayal', icon: Star, className: 'text-burgundy' },
 }
 
@@ -17,7 +17,12 @@ export function MilestoneTimeline({ museum }: { museum: MuseumDetail }) {
     <section aria-labelledby="milestones-title" className="bg-plaster py-16 sm:py-24">
       <div className="shell">
         <SectionHead id="milestones-title" title="Dönüm noktaları" aside="Hayatın yönünü değiştiren anlar, sırasıyla." />
-        <ol className="relative grid auto-cols-[200px] grid-flow-col overflow-x-auto pb-4 before:absolute before:top-[46px] before:right-0 before:left-0 before:h-px before:bg-taupe max-sm:-mr-5 sm:auto-cols-[220px] lg:auto-cols-fr lg:overflow-visible lg:pb-0">
+        <section
+          aria-label="Dönüm noktaları zaman çizgisi, yatay kaydırılabilir"
+          tabIndex={0}
+          className="overflow-x-auto pb-4 max-sm:-mr-5 lg:overflow-visible lg:pb-0"
+        >
+        <ol className="relative grid auto-cols-[200px] grid-flow-col before:absolute before:top-[46px] before:right-0 before:left-0 before:h-px before:bg-taupe sm:auto-cols-[220px] lg:auto-cols-fr">
           {museum.milestones.map((milestone) => (
             <li key={milestone.id} className="relative pr-6">
               <time className="block h-10 font-display text-xl">{milestone.year}</time>
@@ -36,6 +41,7 @@ export function MilestoneTimeline({ museum }: { museum: MuseumDetail }) {
             </li>
           ))}
         </ol>
+        </section>
       </div>
     </section>
   )

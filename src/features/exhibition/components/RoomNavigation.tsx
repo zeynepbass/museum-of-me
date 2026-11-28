@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { cn } from '@/lib/cn'
+import type { WallTheme } from '@/lib/wallColors'
 import { thumbnailSrc } from '@/lib/images'
 import type { ExhibitionWithMemories } from '@/types/domain'
 import { toRoman } from '@/utils/roman'
@@ -9,7 +10,7 @@ type RoomNavigationProps = {
   previous: ExhibitionWithMemories | null
   next: ExhibitionWithMemories | null
   hrefFor: (roomId: string) => string
-  isDark: boolean
+  theme: WallTheme
 }
 
 function thumbnail(room: ExhibitionWithMemories): string | null {
@@ -17,9 +18,10 @@ function thumbnail(room: ExhibitionWithMemories): string | null {
   return src ? thumbnailSrc(src) : null
 }
 
-export function RoomNavigation({ previous, next, hrefFor, isDark }: RoomNavigationProps) {
+export function RoomNavigation({ previous, next, hrefFor, theme }: RoomNavigationProps) {
+  const isDark = theme.isDark
   const border = isDark ? 'border-paper/16' : 'border-charcoal/12'
-  const muted = isDark ? 'text-paper/65' : 'text-ash'
+  const muted = theme.muted
   const numeral = isDark ? 'text-burgundy-soft' : 'text-burgundy'
 
   const item = (room: ExhibitionWithMemories, direction: 'previous' | 'next') => {

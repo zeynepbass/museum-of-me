@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
+import { SkipLink } from '@/components/atoms/SkipLink'
 import { RoomNumeral } from '@/components/atoms/RoomNumeral'
 import { Skeleton } from '@/components/atoms/Skeleton'
 import { EmptyWall } from '@/components/molecules/StateCard'
@@ -104,18 +105,13 @@ export default function ExhibitionPage() {
         theme.surface,
       )}
     >
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-control bg-charcoal px-4 py-2 text-sm text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        İçeriğe geç
-      </a>
+      <SkipLink />
       <ExhibitionTopBar
         museumTitle={museum.title}
         museumHref={paths.museum(museum.slug)}
         current={roomIndex + 1}
         total={rooms.length}
-        isDark={theme.isDark}
+        theme={theme}
         onShare={() => void share(`${room.title} — ${museum.title}`, roomHref(room.id))}
       />
 
@@ -126,13 +122,14 @@ export default function ExhibitionPage() {
               <RoomNumeral position={room.position + 1} prefix="Salon" className={theme.numeral} />
               <h1 className="mt-3 mb-6 text-3xl leading-[0.95] tracking-[-0.025em] sm:text-4xl lg:text-5xl">{room.title}</h1>
               {room.description ? (
-                <p className={cn('max-w-[32ch] font-display text-md sm:text-lg', theme.isDark ? 'text-paper/80' : 'text-ash')}>
+                <p className={cn('max-w-[32ch] font-display text-md sm:text-lg', theme.isDark ? 'text-paper/80' : theme.muted)}>
                   {room.description}
                 </p>
               ) : null}
               <StatList
                 size="lg"
                 tone={theme.isDark ? 'inverse' : 'default'}
+                labelClassName={theme.isDark ? undefined : theme.muted}
                 className={cn('mt-6 gap-12 border-t pt-4 sm:mt-12', theme.isDark ? 'border-paper/20' : 'border-charcoal/15')}
                 stats={[
                   { label: 'Dönem', value: formatPeriod(memories.map((entry) => entry.date)) },
@@ -147,7 +144,7 @@ export default function ExhibitionPage() {
                   memory={memory}
                   index={memoryIndex}
                   total={memories.length}
-                  isDark={theme.isDark}
+                  theme={theme}
                   onPrevious={() => showMemory(memoryIndex - 1)}
                   onNext={() => showMemory(memoryIndex + 1)}
                   onZoom={() => setZoomIndex(memoryIndex)}
@@ -170,7 +167,7 @@ export default function ExhibitionPage() {
           <MemoryStrip
             memories={memories}
             currentId={memory.id}
-            isDark={theme.isDark}
+            theme={theme}
             onSelect={(id) => setParams({ memory: id }, { replace: true, preventScrollReset: true })}
           />
         ) : null}
@@ -179,7 +176,7 @@ export default function ExhibitionPage() {
           <RoomTimeline
             memories={memories}
             currentId={memory.id}
-            isDark={theme.isDark}
+            theme={theme}
             onSelect={(id) => {
               setParams({ memory: id }, { replace: true })
               window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -192,7 +189,7 @@ export default function ExhibitionPage() {
         previous={rooms[roomIndex - 1] ?? null}
         next={rooms[roomIndex + 1] ?? null}
         hrefFor={roomHref}
-        isDark={theme.isDark}
+        theme={theme}
       />
 
       <Lightbox memories={memories} index={zoomIndex} onIndexChange={setZoomIndex} />
