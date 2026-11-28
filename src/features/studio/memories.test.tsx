@@ -31,8 +31,8 @@ beforeEach(async () => {
   useSessionStore.getState().signIn('u-defne', true)
 })
 
-describe('memories', () => {
-  it('adds a memory with a library image to the selected room', async () => {
+describe('anılar', () => {
+  it('seçili salona kütüphane görselli bir anı ekler', async () => {
     renderStudio()
     await userEvent.click(await screen.findByRole('button', { name: 'Anı ekle' }))
     await userEvent.click(screen.getByRole('button', { name: 'Anıyı ekle' }))
@@ -59,7 +59,7 @@ describe('memories', () => {
     })
   })
 
-  it('rejects future dates', async () => {
+  it('gelecek tarihleri reddeder', async () => {
     renderStudio()
     await userEvent.click(await screen.findByRole('button', { name: '“Babaannemin balkonu” anısını düzenle' }))
     fireEvent.change(screen.getByLabelText('Tarih'), { target: { value: '2999-01' } })
@@ -67,7 +67,7 @@ describe('memories', () => {
     expect(await screen.findByText('Gelecekteki bir tarih seçilemez.')).toBeInTheDocument()
   })
 
-  it('moves a memory to another room', async () => {
+  it('anıyı başka bir salona taşır', async () => {
     renderStudio()
     await userEvent.click(await screen.findByRole('button', { name: '“Babaannemin balkonu” anısını düzenle' }))
     const roomSelect = screen.getByLabelText('Salon')
@@ -82,7 +82,7 @@ describe('memories', () => {
     expect(museum?.exhibitions[2]?.memories.at(-1)).toMatchObject({ title: 'Babaannemin balkonu', isFeatured: true })
   })
 
-  it('deletes a memory after confirmation', async () => {
+  it('onaydan sonra anıyı siler', async () => {
     renderStudio()
     await userEvent.click(await screen.findByRole('button', { name: '“Pazar sabahı” anısını düzenle' }))
     await userEvent.click(screen.getByRole('button', { name: 'Anıyı sil' }))
@@ -93,7 +93,7 @@ describe('memories', () => {
     )
   })
 
-  it('explains why an unsupported file cannot be uploaded', async () => {
+  it('desteklenmeyen dosyanın neden yüklenemediğini açıklar', async () => {
     renderStudio()
     await screen.findByRole('button', { name: 'Anı ekle' })
     const input = screen.getByTestId('image-file-input')
@@ -103,7 +103,7 @@ describe('memories', () => {
 })
 
 describe('useReorderMemories', () => {
-  it('persists the new order inside a room', async () => {
+  it('salon içindeki yeni sırayı kalıcı olarak kaydeder', async () => {
     const queryClient = createQueryClient()
     const wrapper = ({ children }: { children: ReactNode }) => (
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>

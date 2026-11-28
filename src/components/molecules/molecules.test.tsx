@@ -6,7 +6,7 @@ import { FormField } from './FormField'
 import { Placard } from './Artwork'
 
 describe('FormField', () => {
-  it('links the label, hint and error to the control', () => {
+  it('etiketi, ipucunu ve hatayı kontrole bağlar', () => {
     render(
       <FormField label="E-posta" hint="Giriş için kullanılır." error="Geçerli bir e-posta adresi gir.">
         <Input type="email" />
@@ -18,7 +18,7 @@ describe('FormField', () => {
     expect(input).toHaveAccessibleDescription('Geçerli bir e-posta adresi gir. Giriş için kullanılır.')
   })
 
-  it('does not mark a valid control as invalid', () => {
+  it('geçerli kontrolü geçersiz olarak işaretlemez', () => {
     render(
       <FormField label="Ad soyad">
         <Input />
@@ -29,7 +29,7 @@ describe('FormField', () => {
 })
 
 describe('Placard', () => {
-  it('renders the wall label content', () => {
+  it('duvar etiketi içeriğini gösterir', () => {
     render(<Placard title="Haliç'te bir akşam" meta="Ekim 2012, İstanbul" note="Okulun ilk haftası." />)
     expect(screen.getByText("Haliç'te bir akşam")).toBeInTheDocument()
     expect(screen.getByText('Okulun ilk haftası.')).toBeInTheDocument()
@@ -37,13 +37,13 @@ describe('Placard', () => {
 })
 
 describe('imageSrcSet', () => {
-  it('returns responsive candidates for bundled large images', () => {
+  it('projedeki büyük görseller için duyarlı varyantlar döndürür', () => {
     expect(imageSrcSet('/images/travel-aegean-dusk.jpg')).toBe(
       '/images/travel-aegean-dusk-800.jpg 800w, /images/travel-aegean-dusk.jpg 1600w',
     )
   })
 
-  it('skips avatars, artworks and uploaded images', () => {
+  it('avatarları, eserleri ve yüklenen görselleri atlar', () => {
     expect(imageSrcSet('/images/avatar-defne.jpg')).toBeUndefined()
     expect(imageSrcSet('data:image/jpeg;base64,abc')).toBeUndefined()
   })

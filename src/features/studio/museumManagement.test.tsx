@@ -30,8 +30,8 @@ beforeEach(async () => {
   useSessionStore.getState().signOut()
 })
 
-describe('museum management', () => {
-  it('creates a private museum for a new user', async () => {
+describe('müze yönetimi', () => {
+  it('yeni kullanıcı için gizli bir müze oluşturur', async () => {
     const user = await authService.register({ fullName: 'Ada Yıldız', email: 'ada.y@ornek.com', password: 'GizliSifre1' })
     useSessionStore.getState().signIn(user.id, true)
     renderStudio('/studio')
@@ -46,7 +46,7 @@ describe('museum management', () => {
     expect(museum).toMatchObject({ title: "Ada'nın Müzesi", isPublic: false })
   })
 
-  it('validates museum information before saving', async () => {
+  it('kaydetmeden önce müze bilgilerini doğrular', async () => {
     const user = await authService.register({ fullName: 'Can Ak', email: 'can@ornek.com', password: 'GizliSifre1' })
     useSessionStore.getState().signIn(user.id, true)
     renderStudio('/studio/new')
@@ -56,7 +56,7 @@ describe('museum management', () => {
     expect(screen.getByText('Müzeni birkaç kelimeyle anlat (en az 10 karakter).')).toBeInTheDocument()
   })
 
-  it('edits museum information and publishes changes', async () => {
+  it('müze bilgilerini düzenler ve değişiklikleri yayınlar', async () => {
     useSessionStore.getState().signIn('u-defne', true)
     renderStudio('/studio')
 
@@ -73,7 +73,7 @@ describe('museum management', () => {
     )
   })
 
-  it('unpublishes the museum from the top bar switch', async () => {
+  it('üst çubuktaki anahtarla müzeyi yayından kaldırır', async () => {
     useSessionStore.getState().signIn('u-defne', true)
     renderStudio('/studio')
     await userEvent.click(await screen.findByRole('switch', { name: /Müze yayında/ }))
@@ -81,7 +81,7 @@ describe('museum management', () => {
     expect((await museumService.getByOwner('u-defne'))?.isPublic).toBe(false)
   })
 
-  it('deletes the museum only after confirmation', async () => {
+  it('müzeyi yalnızca onaydan sonra siler', async () => {
     useSessionStore.getState().signIn('u-defne', true)
     renderStudio('/studio')
     await userEvent.click(await screen.findByRole('button', { name: 'Müzeyi sil' }))

@@ -23,7 +23,7 @@ function contrast(a: string, b: string): number {
   return (light + 0.05) / (dark + 0.05)
 }
 
-describe('color contrast', () => {
+describe('renk kontrastı', () => {
   it.each(WALL_COLORS.filter((color) => !wallThemes[color].isDark))(
     'secondary text on the %s wall meets WCAG AA',
     (color) => {
@@ -32,7 +32,7 @@ describe('color contrast', () => {
     },
   )
 
-  it('keeps body and secondary text readable on page surfaces', () => {
+  it('gövde ve ikincil metni sayfa yüzeylerinde okunur tutar', () => {
     expect(contrast(token('charcoal'), token('ivory'))).toBeGreaterThanOrEqual(4.5)
     expect(contrast(token('ash'), token('ivory'))).toBeGreaterThanOrEqual(4.5)
     expect(contrast(token('brass-ink'), token('ivory'))).toBeGreaterThanOrEqual(4.5)

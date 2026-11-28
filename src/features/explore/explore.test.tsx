@@ -37,8 +37,8 @@ beforeEach(async () => {
   await resetDatabase()
 })
 
-describe('explore', () => {
-  it('shows the spotlight, recent museums, popular rooms and all museums', async () => {
+describe('keşfet', () => {
+  it('haftanın müzesini, yeni müzeleri, popüler salonları ve tüm müzeleri gösterir', async () => {
     renderExplore()
     expect(await screen.findAllByRole('heading', { name: 'Kıyıdan Kıyıya', level: 3 })).not.toHaveLength(0)
     expect(await screen.findByText('İnsanların hayatlarından kurduğu 8 müze. Bir konu seç ya da bir isim ara.')).toBeInTheDocument()
@@ -47,7 +47,7 @@ describe('explore', () => {
     expect(screen.getByRole('button', { name: 'Yolculuk · 3' })).toBeInTheDocument()
   })
 
-  it('searches by room title and owner name and keeps the query in the URL', async () => {
+  it('salon başlığı ve sahip adına göre arar, sorguyu URL\'de tutar', async () => {
     renderExplore()
     await userEvent.type(await screen.findByLabelText('Müze, salon ya da kişi ara'), 'jüri')
     const results = (await screen.findByRole('heading', { name: '“jüri”', level: 2 })).closest('section') as HTMLElement
@@ -60,7 +60,7 @@ describe('explore', () => {
     await waitFor(() => expect(titles(byOwner)).toEqual(['Annemin Evi']))
   })
 
-  it('filters by category from the URL and sorts results', async () => {
+  it('URL\'deki kategoriye göre filtreler ve sonuçları sıralar', async () => {
     renderExplore('/explore?kategori=travel')
     const results = (await screen.findByRole('heading', { name: 'Yolculuk', level: 2 })).closest('section') as HTMLElement
     await waitFor(() => expect(titles(results)).toEqual(['Kıyıdan Kıyıya', 'Bir Şehri Sevmek', 'Çölde Kırk Gün']))
@@ -72,7 +72,7 @@ describe('explore', () => {
     expect(screen.getByTestId('location')).toHaveTextContent('sirala=newest')
   })
 
-  it('shows an empty state and clears all filters', async () => {
+  it('boş durumu gösterir ve tüm filtreleri temizler', async () => {
     renderExplore('/explore?q=yolculuk%20sanat&kategori=art')
     expect(await screen.findByRole('heading', { name: '“yolculuk sanat” · Sanat için müze bulunamadı' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Filtreleri temizle' }))

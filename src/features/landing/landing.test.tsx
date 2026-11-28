@@ -10,14 +10,14 @@ beforeEach(async () => {
   await resetDatabase()
 })
 
-describe('landing sections', () => {
-  it('shows featured museums except the example museum', async () => {
+describe('açılış sayfası bölümleri', () => {
+  it('örnek müze dışındaki öne çıkan müzeleri gösterir', async () => {
     renderWithProviders(<FeaturedSection />)
     expect(await screen.findByRole('heading', { name: 'Bir Şehri Sevmek' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Kıyıdan Kıyıya' })).not.toBeInTheDocument()
   })
 
-  it('filters museums by category', async () => {
+  it('müzeleri kategoriye göre filtreler', async () => {
     renderWithProviders(<DiscoverSection />)
     const list = await screen.findByRole('list')
     expect(within(list).getByRole('heading', { name: 'Annemin Evi' })).toBeInTheDocument()

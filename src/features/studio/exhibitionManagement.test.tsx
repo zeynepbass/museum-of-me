@@ -32,8 +32,8 @@ beforeEach(async () => {
   useSessionStore.getState().signIn('u-defne', true)
 })
 
-describe('exhibition management', () => {
-  it('adds a room with a wall color and selects it', async () => {
+describe('salon yönetimi', () => {
+  it('duvar renkli bir salon ekler ve onu seçer', async () => {
     renderStudio()
     const sidebar = await screen.findByRole('complementary', { name: 'Müze yapısı' })
     await userEvent.click(within(sidebar).getByRole('button', { name: 'Salon ekle' }))
@@ -51,7 +51,7 @@ describe('exhibition management', () => {
     expect(museum?.exhibitions.at(-1)).toMatchObject({ title: 'Lizbon', wallColor: 'sage', position: 5 })
   })
 
-  it('edits room settings', async () => {
+  it('salon ayarlarını düzenler', async () => {
     renderStudio()
     await userEvent.click(await screen.findByRole('button', { name: 'Salon ayarları' }))
     const title = await screen.findByLabelText('Salon adı')
@@ -70,7 +70,7 @@ describe('exhibition management', () => {
     )
   })
 
-  it('deletes a room and its memories after confirmation', async () => {
+  it('onaydan sonra salonu ve içindeki anıları siler', async () => {
     renderStudio()
     await userEvent.click(await screen.findByRole('button', { name: 'Salon ayarları' }))
     await userEvent.click(await screen.findByRole('button', { name: 'Salonu sil' }))
@@ -84,7 +84,7 @@ describe('exhibition management', () => {
     expect(museum?.memoryCount).toBe(10)
   })
 
-  it('exposes keyboard accessible drag handles for every room', async () => {
+  it('her salon için klavyeyle erişilebilir sürükleme tutamacı sunar', async () => {
     renderStudio()
     const handles = await screen.findAllByRole('button', { name: /salonunu taşı/ })
     expect(handles).toHaveLength(5)
@@ -101,7 +101,7 @@ describe('useReorderExhibitions', () => {
     return { queryClient, wrapper }
   }
 
-  it('reorders optimistically and persists the order', async () => {
+  it('sırayı iyimser biçimde günceller ve kalıcı olarak kaydeder', async () => {
     const { queryClient, wrapper } = setup()
     const museum = await museumService.getByOwner('u-defne')
     queryClient.setQueryData(museumKeys.owned('u-defne'), museum)
@@ -116,7 +116,7 @@ describe('useReorderExhibitions', () => {
     expect(saved?.exhibitions.map((entry) => entry.id)).toEqual(reversed)
   })
 
-  it('rolls back the optimistic order when saving fails', async () => {
+  it('kaydetme başarısız olursa iyimser sıralamayı geri alır', async () => {
     const { queryClient, wrapper } = setup()
     const museum = await museumService.getByOwner('u-defne')
     queryClient.setQueryData(museumKeys.owned('u-defne'), museum)

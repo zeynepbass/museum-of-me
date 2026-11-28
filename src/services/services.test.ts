@@ -14,7 +14,7 @@ beforeEach(async () => {
 })
 
 describe('authService', () => {
-  it('logs in the demo user and rejects a wrong password', async () => {
+  it('demo kullanıcıyla giriş yapar ve yanlış şifreyi reddeder', async () => {
     const user = await authService.login(DEMO_CREDENTIALS)
     expect(user.fullName).toBe('Defne Aksoy')
     await expect(authService.login({ ...DEMO_CREDENTIALS, password: 'yanlis' })).rejects.toMatchObject({
@@ -22,7 +22,7 @@ describe('authService', () => {
     })
   })
 
-  it('registers a user once per email', async () => {
+  it('her e-posta için yalnızca bir kullanıcı kaydeder', async () => {
     const user = await authService.register({ fullName: 'Deniz Er', email: 'Deniz@Ornek.com', password: 'Gizli123' })
     expect(user.email).toBe('deniz@ornek.com')
     expect(user.username).toBe('denizer')
@@ -31,7 +31,7 @@ describe('authService', () => {
     ).rejects.toMatchObject({ code: 'CONFLICT' })
   })
 
-  it('resets a password with a valid token only once', async () => {
+  it('geçerli token ile şifreyi yalnızca bir kez sıfırlar', async () => {
     const { token } = await authService.requestPasswordReset(DEMO_CREDENTIALS.email)
     expect(token).toBeTruthy()
     await authService.resetPassword({ token: token ?? '', password: 'YeniSifre9' })
@@ -41,13 +41,13 @@ describe('authService', () => {
     })
   })
 
-  it('does not reveal unknown emails', async () => {
+  it('kayıtlı olmayan e-postaları açığa çıkarmaz', async () => {
     await expect(authService.requestPasswordReset('yok@ornek.com')).resolves.toEqual({ token: null })
   })
 })
 
 describe('museumService', () => {
-  it('searches public museums by room title and filters by category', async () => {
+  it('herkese açık müzeleri salon başlığına göre arar ve kategoriye göre filtreler', async () => {
     const results = await museumService.list({ search: 'atölye' })
     expect(results.map((entry) => entry.slug)).toContain('kiyidan-kiyiya')
     const art = await museumService.list({ category: 'art' })
@@ -55,7 +55,7 @@ describe('museumService', () => {
     await expect(museumService.list({ search: 'yolculuk sanat' })).resolves.toEqual([])
   })
 
-  it('hides private museums from other visitors', async () => {
+  it('gizli müzeleri diğer ziyaretçilerden saklar', async () => {
     const owner = await authService.register({ fullName: 'Ece Su', email: 'ece@ornek.com', password: 'Gizli123' })
     const museum = await museumService.create(owner.id, {
       title: 'Ece’nin Müzesi',
@@ -70,7 +70,7 @@ describe('museumService', () => {
     await expect(museumService.getBySlug(museum.slug, null)).resolves.toMatchObject({ isPublic: true })
   })
 
-  it('allows one museum per user and only the owner can edit', async () => {
+  it('kullanıcı başına bir müzeye izin verir, yalnızca sahibi düzenleyebilir', async () => {
     const input = { title: 'İkinci', description: '', welcome: '', category: 'art' as const, coverImage: '' }
     await expect(museumService.create('u-defne', input)).rejects.toMatchObject({ code: 'CONFLICT' })
     await expect(museumService.update('u-emre', 'm-kiyidan-kiyiya', { title: 'X' })).rejects.toMatchObject({
@@ -78,13 +78,13 @@ describe('museumService', () => {
     })
   })
 
-  it('removes a museum with its rooms, memories and notes', async () => {
+  it('müzeyi salonları, anıları ve notlarıyla birlikte siler', async () => {
     await museumService.remove('u-defne', 'm-kiyidan-kiyiya')
     await expect(museumService.getByOwner('u-defne')).resolves.toBeNull()
     await expect(guestbookService.list('m-kiyidan-kiyiya')).resolves.toEqual([])
   })
 
-  it('toggles likes', async () => {
+  it('beğeniyi açıp kapatır', async () => {
     const first = await museumService.toggleLike('u-emre', 'm-kiyidan-kiyiya')
     const second = await museumService.toggleLike('u-emre', 'm-kiyidan-kiyiya')
     expect(first.liked).toBe(true)
@@ -92,8 +92,8 @@ describe('museumService', () => {
   })
 })
 
-describe('exhibition and memory services', () => {
-  it('creates, reorders and deletes rooms', async () => {
+describe('salon ve anı servisleri', () => {
+  it('salon oluşturur, sıralar ve siler', async () => {
     const created = await exhibitionService.create('u-defne', 'm-kiyidan-kiyiya', {
       title: 'Lizbon',
       description: '',
@@ -111,7 +111,7 @@ describe('exhibition and memory services', () => {
     expect(final?.exhibitions.map((entry) => entry.position)).toEqual([0, 1, 2, 3, 4])
   })
 
-  it('moves a memory between rooms and keeps positions contiguous', async () => {
+  it('anıyı salonlar arasında taşır ve sıra numaralarını boşluksuz tutar', async () => {
     const museum = await museumService.getByOwner('u-defne')
     const [first, second] = museum?.exhibitions ?? []
     const memory = first?.memories[0]
@@ -122,13 +122,13 @@ describe('exhibition and memory services', () => {
     expect(updated?.exhibitions[1]?.memories.at(-1)?.id).toBe(memory.id)
   })
 
-  it('rejects edits from other users', async () => {
+  it('diğer kullanıcıların düzenlemelerini reddeder', async () => {
     await expect(memoryService.remove('u-emre', 'mem-0-0-0')).rejects.toMatchObject({ code: 'FORBIDDEN' })
   })
 })
 
 describe('userService', () => {
-  it('rejects a taken username', async () => {
+  it('alınmış kullanıcı adını reddeder', async () => {
     await expect(
       userService.updateProfile('u-defne', {
         fullName: 'Defne Aksoy',
@@ -144,7 +144,7 @@ describe('userService', () => {
 })
 
 describe('validateImageFile', () => {
-  it('rejects unsupported and oversized files', () => {
+  it('desteklenmeyen ve çok büyük dosyaları reddeder', () => {
     expect(() => validateImageFile(new File(['x'], 'a.gif', { type: 'image/gif' }))).toThrow('JPG, PNG veya WEBP')
     const big = new File([new Uint8Array(10 * 1024 * 1024 + 1)], 'b.jpg', { type: 'image/jpeg' })
     expect(() => validateImageFile(big)).toThrow("10 MB'tan büyük")
