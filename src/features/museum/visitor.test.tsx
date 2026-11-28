@@ -74,11 +74,11 @@ describe('museum page', () => {
   it('filters the gallery by room and opens the lightbox', async () => {
     renderVisitor('/m/kiyidan-kiyiya')
     const gallery = (await screen.findByRole('heading', { name: 'Galeri' })).closest('section') as HTMLElement
-    expect(within(gallery).getAllByRole('button', { name: /anısını büyüt/ })).toHaveLength(14)
+    expect(within(gallery).getAllByRole('button', { name: /: büyüt$/ })).toHaveLength(14)
     await userEvent.click(within(gallery).getByRole('button', { name: 'Salon II' }))
-    expect(within(gallery).getAllByRole('button', { name: /anısını büyüt/ })).toHaveLength(4)
+    expect(within(gallery).getAllByRole('button', { name: /: büyüt$/ })).toHaveLength(4)
 
-    await userEvent.click(within(gallery).getByRole('button', { name: '“Kaçkarlar\'da sis” anısını büyüt' }))
+    await userEvent.click(within(gallery).getByRole('button', { name: "Kaçkarlar'da sis, 2019: büyüt" }))
     const dialog = await screen.findByRole('dialog')
     expect(within(dialog).getByRole('heading', { name: "Kaçkarlar'da sis" })).toBeInTheDocument()
     expect(within(dialog).getByText(/4 \/ 4/)).toBeInTheDocument()

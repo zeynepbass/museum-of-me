@@ -24,8 +24,8 @@ Son güncelleme: 2026-11-27
 | 9 — Anılar | `feature/memories` | Tamamlandı, merge edildi, branch silindi |
 | 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Tamamlandı, merge edildi, branch silindi |
 | 11 — Keşfet | `feature/explore` | Tamamlandı, merge edildi, branch silindi |
-| 12 — Profil | `feature/profile` | Tamamlandı (merge aşamasında) |
-| 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Bekliyor |
+| 12 — Profil | `feature/profile` | Tamamlandı, merge edildi, branch silindi |
+| 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Tamamlandı (merge aşamasında) |
 | 14 — Dokümantasyon ve lisans | `feature/documentation` | Bekliyor |
 
 ## Tamamlanan işler (özet)
@@ -48,9 +48,21 @@ Son güncelleme: 2026-11-27
 
 - **Profil:** kendi profil sayfası (çerçeveli portre, biyografi, sosyal bağlantılar, istatistikler, müzem kartı, yayındaki sergiler, çıkış), ziyaretçi görünümü (`/u/:username`; gizli müze gösterilmez), profil düzenleme formu (fotoğraf yükleme/kaldırma, ad, kullanıcı adı doğrulaması, biyografi, konum, Instagram, web sitesi). Lucide'nin yeni sürümünde marka ikonu olmadığı için Instagram ikonu Lucide çizgi diliyle küçük bir SVG bileşeni olarak eklendi.
 
+- **Responsive ve erişilebilirlik denetimi:** 16 rota axe-core (WCAG 2.1 A/AA + best practice) ile masaüstü ve mobilde tarandı. Bulunan sorunlar düzeltildi:
+  - Açık duvar renklerinde (adaçayı, okra, fildişi bant) ikincil metin kontrastı 3,1–4,3:1 idi. Duvara özel koyu tonlar (`ash-deep`, `wall-ink`) eklendi, hepsi ≥ 4,5:1.
+  - "Yolda" hedef etiketi 2,7:1 idi; `brass-ink` ile 5,4:1.
+  - Galeri butonlarının erişilebilir adı görünür başlığı içermiyordu; düzeltildi.
+  - Mobil dönüm noktaları şeridi klavyeyle odaklanabilir, etiketli bir bölge oldu.
+  - Lightbox kapanınca odak tetikleyiciye dönüyor.
+  - "İçeriğe geç" bağlantısı ortak atoma alındı ve editör ile kimlik doğrulama sayfalarına da eklendi.
+
+  Yeniden tarama: ihlal yok. Klavye (Tab sırası, 2 px bordo odak halkası, editörde klavyeyle düzenleme) ve `prefers-reduced-motion` (salon geçişi 0,52 sn → 0 sn) tarayıcıda ölçüldü. 13 rota üç kırılımda konsol hatası, kırık görsel ve yatay taşma açısından tarandı: sorun yok. Kontrast kararları bir regresyon testiyle korunuyor.
+
+  Tasarımdan bilinçli sapmalar: açık duvarlardaki ikincil metin rengi ve "Yolda" etiketi biraz koyulaştırıldı. Tasarım dosyası Ash'in fildişi zemindeki kontrastını belirtiyordu, ancak açık duvarlardaki oran AA'nın altındaydı.
+
 ## Sıradaki aşama
 
-Faz 13 — Responsive ve erişilebilirlik denetimi (`feature/responsive-accessibility`): tüm rotaların üç kırılımda taranması, klavye ile gezinme, odak sırası, kontrast ve `prefers-reduced-motion` kontrolü.
+Faz 14 — Dokümantasyon ve lisans (`feature/documentation`): Türkçe README (ekran görüntüleriyle), Salonify lisansı (yalnızca proje adı uyarlanmış), son kontroller ve GitHub ayarları.
 
 ## Geçici olarak eksik bağlantılar
 
@@ -66,9 +78,10 @@ Tüm rotalar uygulandı; eksik bağlantı yok.
 |---|---|
 | `npm run typecheck` | Geçti |
 | `npm run lint` | Geçti (0 uyarı) |
-| `npm test` | 83/83 test geçti |
+| `npm test` | 87/87 test geçti |
 | `npm run build` | Geçti (sayfalar tembel yüklenen ayrı parçalar) |
-| Tarayıcı doğrulaması | Landing ve 404: 3 kırılımda sorun yok (Playwright + Chrome, geçici betik) |
+| Tarayıcı doğrulaması | Tüm rotalar 3 kırılımda: konsol hatası, kırık görsel, yatay taşma yok (Playwright + Chrome, geçici betik) |
+| Erişilebilirlik | axe-core: 16 rota × 2 kırılım, ihlal yok |
 
 ## Açık hatalar
 
