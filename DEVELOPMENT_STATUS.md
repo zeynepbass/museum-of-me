@@ -1,6 +1,6 @@
 # Geliştirme Durumu
 
-Son güncelleme: 2026-11-27
+Son güncelleme: 2026-11-28
 
 ## Konum ve ortam
 
@@ -25,8 +25,8 @@ Son güncelleme: 2026-11-27
 | 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Tamamlandı, merge edildi, branch silindi |
 | 11 — Keşfet | `feature/explore` | Tamamlandı, merge edildi, branch silindi |
 | 12 — Profil | `feature/profile` | Tamamlandı, merge edildi, branch silindi |
-| 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Tamamlandı (merge aşamasında) |
-| 14 — Dokümantasyon ve lisans | `feature/documentation` | Bekliyor |
+| 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Tamamlandı, merge edildi, branch silindi |
+| 14 — Dokümantasyon ve lisans | `feature/documentation` | Tamamlandı (merge aşamasında) |
 
 ## Tamamlanan işler (özet)
 
@@ -60,9 +60,11 @@ Son güncelleme: 2026-11-27
 
   Tasarımdan bilinçli sapmalar: açık duvarlardaki ikincil metin rengi ve "Yolda" etiketi biraz koyulaştırıldı. Tasarım dosyası Ash'in fildişi zemindeki kontrastını belirtiyordu, ancak açık duvarlardaki oran AA'nın altındaydı.
 
-## Sıradaki aşama
+- **Dokümantasyon ve lisans:** kapsamlı Türkçe README (özellikler, mimari, klasör yapısı, kurulum, komutlar, demo hesap, backend durumu, bilinen eksikler, 11 ekran görüntüsü); `LICENSE` Salonify lisansıyla birebir aynı, tek fark "SalonaBOX" → "MUSEUM OF ME" (`diff` ile doğrulandı); `package.json`'a lisans, yazar ve depo bilgisi eklendi.
 
-Faz 14 — Dokümantasyon ve lisans (`feature/documentation`): Türkçe README (ekran görüntüleriyle), Salonify lisansı (yalnızca proje adı uyarlanmış), son kontroller ve GitHub ayarları.
+## Durum
+
+Planlanan tüm fazlar tamamlandı. Bekleyen zorunlu iş yok. İleride yapılabilecekler README'deki "Bilinen eksikler" ve "Gelecek geliştirmeler" bölümlerinde.
 
 ## Geçici olarak eksik bağlantılar
 
@@ -90,7 +92,8 @@ Yok.
 ## Git ve GitHub
 
 - Depo: https://github.com/zeynepbass/museum-of-me (public, Türkçe açıklama ve 10 topic ayarlandı).
-- `main` uzak depoyla senkron.
+- `main` uzak depoyla senkron. Her özellik ayrı dalda geliştirildi, `--no-ff` ile merge edildi, merge sonrası kontroller yeniden çalıştırıldı ve dal hem yerelde hem uzakta silindi.
+- Dallar: project-setup, design-system, data-layer, landing-page, auth, museum-management, exhibition-management, memories, visitor-experience, explore, profile, responsive-accessibility, documentation.
 - Commit yazarları: kullanıcının yapılandırılmış Git kimliği ve her özellikte bir commit için şeffaf `Claude <noreply@anthropic.com>` yazar kimliği.
 
 ## Backend durumu
