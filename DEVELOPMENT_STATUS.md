@@ -91,9 +91,9 @@ Yok.
 
 ## Git ve GitHub
 
-- Depo: https://github.com/zeynepbass/museum-of-me (public, Türkçe açıklama ve 10 topic ayarlandı).
+- Depo: https://github.com/zeynepbass/museum-of-me (public, Türkçe açıklama ve kullanılan teknolojileri de kapsayan 19 topic ayarlandı).
 - `main` uzak depoyla senkron. Her özellik ayrı dalda geliştirildi, `--no-ff` ile merge edildi, merge sonrası kontroller yeniden çalıştırıldı ve dal hem yerelde hem uzakta silindi.
-- Dallar: project-setup, design-system, data-layer, landing-page, auth, museum-management, exhibition-management, memories, visitor-experience, explore, profile, responsive-accessibility, documentation.
+- Dallar: project-setup, design-system, data-layer, landing-page, auth, museum-management, exhibition-management, memories, visitor-experience, explore, profile, responsive-accessibility, documentation, tailwind-styles (kullanılmayan `cn` paketi kaldırıldı, temel stiller Tailwind `@apply` ile yazıldı, ayrı font CSS dosyası giriş dosyasına taşındı).
 - Commit yazarları: kullanıcının yapılandırılmış Git kimliği ve her özellikte bir commit için şeffaf `Claude <noreply@anthropic.com>` yazar kimliği.
 
 ## Backend durumu
