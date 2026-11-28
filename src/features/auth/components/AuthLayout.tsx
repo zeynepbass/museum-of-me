@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SkipLink } from '@/components/atoms/SkipLink'
 import { Wordmark } from '@/components/atoms/Wordmark'
 import { ResponsiveImage } from '@/components/atoms/ResponsiveImage'
 import { Placard } from '@/components/molecules/Artwork'
@@ -15,6 +16,7 @@ type AuthLayoutProps = {
 export function AuthLayout({ placardTitle, placardMeta, title, description, children, footer }: AuthLayoutProps) {
   return (
     <div className="grid min-h-dvh bg-ivory lg:grid-cols-2">
+      <SkipLink />
       <aside className="relative h-[200px] overflow-hidden sm:h-[360px] lg:h-auto">
         <ResponsiveImage
           src="/images/gallery-hall-ivory.jpg"

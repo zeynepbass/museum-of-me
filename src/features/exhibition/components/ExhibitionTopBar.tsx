@@ -2,6 +2,7 @@ import { ArrowLeft, Share2 } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/cn'
+import type { WallTheme } from '@/lib/wallColors'
 import { toRoman } from '@/utils/roman'
 
 type ExhibitionTopBarProps = {
@@ -9,11 +10,12 @@ type ExhibitionTopBarProps = {
   museumHref: string
   current: number
   total: number
-  isDark: boolean
+  theme: WallTheme
   onShare: () => void
 }
 
-export function ExhibitionTopBar({ museumTitle, museumHref, current, total, isDark, onShare }: ExhibitionTopBarProps) {
+export function ExhibitionTopBar({ museumTitle, museumHref, current, total, theme, onShare }: ExhibitionTopBarProps) {
+  const isDark = theme.isDark
   const variant = isDark ? 'ghostDark' : 'outline'
   return (
     <header className="flex h-[60px] items-center justify-between gap-3 gutter-x sm:h-[72px]">
@@ -23,7 +25,7 @@ export function ExhibitionTopBar({ museumTitle, museumHref, current, total, isDa
           Müzeye dön
         </Link>
       </Button>
-      <div className={cn('flex items-center gap-2 text-xs sm:gap-4', isDark ? 'text-paper/70' : 'text-ash')}>
+      <div className={cn('flex items-center gap-2 text-xs sm:gap-4', theme.muted)}>
         <span className="sr-only">
           {museumTitle}, salon {current} / {total}
         </span>

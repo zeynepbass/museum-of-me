@@ -77,7 +77,7 @@ export function FloorPlan({
             >
               <RoomNumeral position={room.position + 1} className={cn('text-sm', theme.numeral)} />
               <b className="mt-auto font-medium">{room.title}</b>
-              <small className={cn('text-xs', theme.isDark ? 'text-paper/70' : 'text-ash')}>
+              <small className={cn('text-xs', theme.muted)}>
                 {room.memoryCount} anı
               </small>
             </Link>

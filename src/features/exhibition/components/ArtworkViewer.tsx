@@ -1,3 +1,4 @@
+import type { WallTheme } from '@/lib/wallColors'
 import { ArrowLeft, ArrowRight, Maximize2 } from 'lucide-react'
 import { Placard } from '@/components/molecules/Artwork'
 import { ResponsiveImage } from '@/components/atoms/ResponsiveImage'
@@ -9,13 +10,14 @@ type ArtworkViewerProps = {
   memory: Memory
   index: number
   total: number
-  isDark: boolean
+  theme: WallTheme
   onPrevious: () => void
   onNext: () => void
   onZoom: () => void
 }
 
-export function ArtworkViewer({ memory, index, total, isDark, onPrevious, onNext, onZoom }: ArtworkViewerProps) {
+export function ArtworkViewer({ memory, index, total, theme, onPrevious, onNext, onZoom }: ArtworkViewerProps) {
+  const isDark = theme.isDark
   const variant = isDark ? 'ghostDark' : 'outline'
   return (
     <figure className="relative m-0 max-sm:bleed">

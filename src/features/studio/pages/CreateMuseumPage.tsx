@@ -1,5 +1,6 @@
 import { Navigate, useNavigate } from 'react-router'
 import { toast } from 'sonner'
+import { SkipLink } from '@/components/atoms/SkipLink'
 import { Wordmark } from '@/components/atoms/Wordmark'
 import { Alert } from '@/components/molecules/Alert'
 import { PageLoader } from '@/components/templates/PageLoader'
@@ -28,6 +29,7 @@ export default function CreateMuseumPage() {
 
   return (
     <div className="min-h-dvh bg-plaster">
+      <SkipLink />
       <header className="flex h-16 items-center border-b border-stone bg-paper px-6">
         <Wordmark className="text-xl" />
       </header>

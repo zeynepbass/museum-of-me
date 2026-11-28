@@ -1,15 +1,17 @@
 import { cn } from '@/lib/cn'
+import type { WallTheme } from '@/lib/wallColors'
 import type { ID, Memory } from '@/types/domain'
 import { formatYear } from '@/utils/format'
 
 type RoomTimelineProps = {
   memories: Memory[]
   currentId: ID
-  isDark: boolean
+  theme: WallTheme
   onSelect: (memoryId: ID) => void
 }
 
-export function RoomTimeline({ memories, currentId, isDark, onSelect }: RoomTimelineProps) {
+export function RoomTimeline({ memories, currentId, theme, onSelect }: RoomTimelineProps) {
+  const isDark = theme.isDark
   const ordered = [...memories].sort((a, b) => a.date.localeCompare(b.date))
   return (
     <section aria-labelledby="room-timeline" className={cn('mt-24 py-16 sm:py-24', isDark ? 'bg-black/14' : 'bg-black/5')}>
@@ -32,7 +34,7 @@ export function RoomTimeline({ memories, currentId, isDark, onSelect }: RoomTime
                   dateTime={memory.date}
                   className={cn(
                     'font-display text-lg sm:text-xl',
-                    current ? '' : isDark ? 'text-paper/60' : 'text-ash',
+                    current ? '' : theme.muted,
                   )}
                 >
                   {formatYear(memory.date)}
@@ -44,7 +46,7 @@ export function RoomTimeline({ memories, currentId, isDark, onSelect }: RoomTime
                     </button>
                   </h3>
                   {memory.location ? (
-                    <p className={cn('text-sm', isDark ? 'text-paper/70' : 'text-ash')}>{memory.location}</p>
+                    <p className={cn('text-sm', theme.muted)}>{memory.location}</p>
                   ) : null}
                 </div>
               </li>

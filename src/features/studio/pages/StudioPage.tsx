@@ -3,6 +3,7 @@ import { ImageIcon, Plus, SlidersHorizontal } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router'
 import { toast } from 'sonner'
+import { SkipLink } from '@/components/atoms/SkipLink'
 import { ConfirmDialog } from '@/components/organisms/ConfirmDialog'
 import { ErrorPage } from '@/components/templates/ErrorPage'
 import { PageLoader } from '@/components/templates/PageLoader'
@@ -173,6 +174,7 @@ function Studio({ museum, actorId }: { museum: MuseumDetail; actorId: ID }) {
 
   return (
     <div className="min-h-dvh bg-plaster">
+      <SkipLink />
       <EditorTopBar
         museum={museum}
         crumb={room ? `Salon ${toRoman(room.position + 1)} · ${room.title}` : null}

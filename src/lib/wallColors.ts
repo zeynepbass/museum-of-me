@@ -1,6 +1,6 @@
 import type { WallColor } from '@/types/domain'
 
-type WallTheme = {
+export type WallTheme = {
   label: string
   isDark: boolean
   surface: string
@@ -16,7 +16,7 @@ export const wallThemes: Record<WallColor, WallTheme> = {
     surface: 'bg-room-ivory text-charcoal',
     swatch: 'bg-room-ivory',
     numeral: 'text-burgundy',
-    muted: 'text-ash',
+    muted: 'text-ash-deep',
   },
   burgundy: {
     label: 'Bordo',
@@ -40,7 +40,7 @@ export const wallThemes: Record<WallColor, WallTheme> = {
     surface: 'bg-room-sage text-charcoal',
     swatch: 'bg-room-sage',
     numeral: 'text-burgundy',
-    muted: 'text-ash',
+    muted: 'text-wall-ink',
   },
   ochre: {
     label: 'Okra',
@@ -48,6 +48,6 @@ export const wallThemes: Record<WallColor, WallTheme> = {
     surface: 'bg-room-ochre text-charcoal',
     swatch: 'bg-room-ochre',
     numeral: 'text-burgundy',
-    muted: 'text-[#5c4a33]',
+    muted: 'text-wall-ink',
   },
 }

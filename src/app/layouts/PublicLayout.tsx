@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react'
 import { Link, Outlet } from 'react-router'
+import { SkipLink } from '@/components/atoms/SkipLink'
 import { MobileMenu, type NavItem } from '@/components/organisms/MobileMenu'
 import { SiteFooter } from '@/components/organisms/SiteFooter'
 import { SiteHeader } from '@/components/organisms/SiteHeader'
@@ -28,12 +29,7 @@ export function PublicLayout() {
 
   return (
     <div className={cn(user && 'max-sm:pb-[84px]')}>
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-control bg-charcoal px-4 py-2 text-sm text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        İçeriğe geç
-      </a>
+      <SkipLink />
       <SiteHeader
         links={user ? APP_LINKS : GUEST_LINKS}
         actions={

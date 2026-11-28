@@ -48,7 +48,7 @@ export function MemoryGallery({ rooms }: { rooms: ExhibitionWithMemories[] }) {
               <button
                 type="button"
                 onClick={() => setOpenIndex(index)}
-                aria-label={`“${memory.title}” anısını büyüt`}
+                aria-label={`${memory.title}, ${formatYear(memory.date)}: büyüt`}
                 className="group relative block size-full cursor-zoom-in overflow-hidden rounded-frame bg-plaster"
               >
                 <ResponsiveImage
