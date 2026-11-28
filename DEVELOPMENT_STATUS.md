@@ -26,7 +26,7 @@ Son güncelleme: 2026-11-28
 | 11 — Keşfet | `feature/explore` | Tamamlandı, merge edildi, branch silindi |
 | 12 — Profil | `feature/profile` | Tamamlandı, merge edildi, branch silindi |
 | 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Tamamlandı, merge edildi, branch silindi |
-| 14 — Dokümantasyon ve lisans | `feature/documentation` | Tamamlandı (merge aşamasında) |
+| 14 — Dokümantasyon ve lisans | `feature/documentation` | Tamamlandı, merge edildi, branch silindi |
 
 ## Tamamlanan işler (özet)
 
