@@ -10,10 +10,9 @@ export function HeroSection() {
       <div className="shell grid items-center gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
         <div>
           <h1
-            lang="en"
             className="max-w-[12ch] text-[3rem] leading-[0.98] tracking-[-0.025em] sm:text-[clamp(3rem,6.4vw,5.5rem)] lg:max-w-[10ch]"
           >
-            Your life deserves its own museum.
+            Hayatın kendi müzesini hak ediyor.
           </h1>
           <p className="mt-8 max-w-[34ch] font-display text-md leading-[1.45] text-ash sm:text-lg">
             MUSEUM OF ME, hayatındaki önemli anları, deneyimleri, öğrendiklerini ve dönüm noktalarını salon salon

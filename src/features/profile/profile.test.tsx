@@ -31,10 +31,10 @@ beforeEach(async () => {
   useSessionStore.getState().signOut()
 })
 
-describe('own profile', () => {
+describe('kendi profili', () => {
   beforeEach(() => useSessionStore.getState().signIn('u-defne', true))
 
-  it('shows the profile, museum and published rooms', async () => {
+  it('profili, müzeyi ve yayındaki salonları gösterir', async () => {
     renderProfile('/profile')
     expect(await screen.findByRole('heading', { level: 1, name: 'Defne Aksoy' })).toBeInTheDocument()
     expect(screen.getByText('@defneaksoy · İzmir')).toBeInTheDocument()
@@ -43,7 +43,7 @@ describe('own profile', () => {
     expect(screen.getByText('Mart 2025')).toBeInTheDocument()
   })
 
-  it('explains invalid usernames', async () => {
+  it('geçersiz kullanıcı adlarını açıklar', async () => {
     renderProfile('/profile')
     const username = await screen.findByLabelText('Kullanıcı adı')
     await userEvent.clear(username)
@@ -53,7 +53,7 @@ describe('own profile', () => {
     expect(username).toHaveAttribute('aria-invalid', 'true')
   })
 
-  it('reports a taken username from the service', async () => {
+  it('servisten gelen alınmış kullanıcı adı hatasını gösterir', async () => {
     renderProfile('/profile')
     const username = await screen.findByLabelText('Kullanıcı adı')
     await userEvent.clear(username)
@@ -62,7 +62,7 @@ describe('own profile', () => {
     expect(await screen.findByText('Bu kullanıcı adı alınmış. Başka bir ad dene.')).toBeInTheDocument()
   })
 
-  it('saves profile changes', async () => {
+  it('profil değişikliklerini kaydeder', async () => {
     renderProfile('/profile')
     const bio = await screen.findByLabelText('Biyografi')
     await userEvent.clear(bio)
@@ -76,7 +76,7 @@ describe('own profile', () => {
     expect(saved.socials[0]).toEqual({ kind: 'instagram', label: 'defne.kiyi', url: 'https://instagram.com/defne.kiyi' })
   })
 
-  it('signs out', async () => {
+  it('oturumu kapatır', async () => {
     renderProfile('/profile')
     await userEvent.click(await screen.findByRole('button', { name: 'Çıkış yap' }))
     expect(await screen.findByRole('heading', { name: 'Ana sayfa' })).toBeInTheDocument()
@@ -84,8 +84,8 @@ describe('own profile', () => {
   })
 })
 
-describe('public profile', () => {
-  it('shows another user with their public museum', async () => {
+describe('herkese açık profil', () => {
+  it('başka bir kullanıcıyı herkese açık müzesiyle gösterir', async () => {
     renderProfile('/u/emrekaya')
     expect(await screen.findByRole('heading', { level: 1, name: 'Emre Kaya' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: "Emre'nin müzesi" })).toBeInTheDocument()
@@ -93,20 +93,20 @@ describe('public profile', () => {
     expect(screen.queryByRole('button', { name: 'Çıkış yap' })).not.toBeInTheDocument()
   })
 
-  it('hides a private museum from visitors', async () => {
+  it('gizli müzeyi ziyaretçilerden saklar', async () => {
     await museumService.setVisibility('u-emre', 'm-bir-sehri-sevmek', false)
     renderProfile('/u/emrekaya')
     expect(await screen.findByText('Emre Kaya henüz müzesini ziyaretçilere açmadı.')).toBeInTheDocument()
   })
 
-  it('shows a not found page for unknown users', async () => {
+  it('bilinmeyen kullanıcılar için bulunamadı sayfası gösterir', async () => {
     renderProfile('/u/yok-boyle')
     expect(await screen.findByRole('heading', { name: 'Bu profil bulunamadı' })).toBeInTheDocument()
   })
 })
 
 describe('buildSocials', () => {
-  it('rebuilds instagram and website links and keeps other links', () => {
+  it('Instagram ve web sitesi bağlantılarını yeniden oluşturur, diğer bağlantıları korur', () => {
     const result = buildSocials([{ kind: 'link', label: 'behance/defne', url: 'https://behance.net/defne' }], {
       instagram: '@ada',
       website: 'https://ada.com/',

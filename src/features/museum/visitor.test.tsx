@@ -32,8 +32,8 @@ beforeEach(async () => {
   sessionStorage.clear()
 })
 
-describe('museum page', () => {
-  it('renders the museum with rooms, floor plan and guestbook', async () => {
+describe('müze sayfası', () => {
+  it('müzeyi salonları, salon planı ve ziyaretçi defteriyle gösterir', async () => {
     renderVisitor('/m/kiyidan-kiyiya')
     expect(await screen.findByRole('heading', { level: 1, name: 'Kıyıdan Kıyıya' })).toBeInTheDocument()
     const plan = screen.getByRole('navigation', { name: 'Salon planı' })
@@ -44,25 +44,25 @@ describe('museum page', () => {
     expect(screen.getByText("Müzeyi gezdin mi? Defne'ye bir not bırak.")).toBeInTheDocument()
   })
 
-  it('counts a visit once per session', async () => {
+  it('ziyareti oturum başına bir kez sayar', async () => {
     renderVisitor('/m/kiyidan-kiyiya')
     await screen.findByRole('heading', { level: 1, name: 'Kıyıdan Kıyıya' })
     await waitFor(async () => expect((await museumService.getBySlug('kiyidan-kiyiya', null)).visitorCount).toBe(1285))
   })
 
-  it('shows a closed museum page for private museums', async () => {
+  it('gizli müzeler için kapalı müze sayfası gösterir', async () => {
     await museumService.setVisibility('u-emre', 'm-bir-sehri-sevmek', false)
     renderVisitor('/m/bir-sehri-sevmek')
     expect(await screen.findByRole('heading', { name: 'Bu müze kapalı' })).toBeInTheDocument()
   })
 
-  it('sends guests to login when they try to like', async () => {
+  it('beğenmeye çalışan misafirleri girişe yönlendirir', async () => {
     renderVisitor('/m/kiyidan-kiyiya')
     await userEvent.click(await screen.findByRole('button', { name: /Beğen · 212/ }))
     expect(await screen.findByRole('heading', { name: 'Giriş' })).toBeInTheDocument()
   })
 
-  it('toggles a like for signed in visitors', async () => {
+  it('giriş yapmış ziyaretçiler için beğeniyi açıp kapatır', async () => {
     useSessionStore.getState().signIn('u-emre', true)
     renderVisitor('/m/kiyidan-kiyiya')
     const like = await screen.findByRole('button', { name: /Beğen · 212/ })
@@ -71,7 +71,7 @@ describe('museum page', () => {
     await waitFor(async () => expect((await museumService.getBySlug('kiyidan-kiyiya', null)).likedBy).toContain('u-emre'))
   })
 
-  it('filters the gallery by room and opens the lightbox', async () => {
+  it('galeriyi salona göre filtreler ve lightbox\'ı açar', async () => {
     renderVisitor('/m/kiyidan-kiyiya')
     const gallery = (await screen.findByRole('heading', { name: 'Galeri' })).closest('section') as HTMLElement
     expect(within(gallery).getAllByRole('button', { name: /: büyüt$/ })).toHaveLength(14)
@@ -88,7 +88,7 @@ describe('museum page', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   })
 
-  it('lets visitors leave a guestbook note', async () => {
+  it('ziyaretçilerin deftere not bırakmasını sağlar', async () => {
     useSessionStore.getState().signIn('u-selin', true)
     renderVisitor('/m/kiyidan-kiyiya')
     const note = await screen.findByLabelText('Notun')
@@ -100,8 +100,8 @@ describe('museum page', () => {
   })
 })
 
-describe('exhibition page', () => {
-  it('walks through memories with buttons and arrow keys', async () => {
+describe('sergi salonu sayfası', () => {
+  it('butonlar ve ok tuşlarıyla anılar arasında gezinir', async () => {
     renderVisitor('/m/kiyidan-kiyiya/rooms/e-0-1')
     expect(await screen.findByRole('heading', { level: 1, name: 'İlk Yolculuklar' })).toBeInTheDocument()
     expect(screen.getByText(/Ekim 2012, İstanbul · 1 \/ 4/)).toBeInTheDocument()
@@ -115,7 +115,7 @@ describe('exhibition page', () => {
     expect(await screen.findByText(/Ağustos 2019, Rize · 4 \/ 4/)).toBeInTheDocument()
   })
 
-  it('opens a memory from the strip and links to neighbouring rooms', async () => {
+  it('şeritten anı açar ve komşu salonlara bağlantı verir', async () => {
     renderVisitor('/m/kiyidan-kiyiya/rooms/e-0-1')
     await userEvent.click(await screen.findByRole('button', { name: 'Kapadokya yolu, 2015' }))
     expect(screen.getByRole('button', { name: 'Kapadokya yolu, 2015' })).toHaveAttribute('aria-current', 'true')
@@ -124,7 +124,7 @@ describe('exhibition page', () => {
     expect(within(nav).getByRole('link', { name: /Sonraki salon\s*IIIAtölye/ })).toHaveAttribute('href', '/m/kiyidan-kiyiya/rooms/e-0-2')
   })
 
-  it('shows an empty wall for rooms without memories', async () => {
+  it('anısı olmayan salonlar için boş duvar gösterir', async () => {
     const room = await exhibitionService.create('u-defne', 'm-kiyidan-kiyiya', {
       title: 'Lizbon',
       description: '',
@@ -135,14 +135,14 @@ describe('exhibition page', () => {
     expect(await screen.findByRole('heading', { name: 'Bu salonun duvarları boş' })).toBeInTheDocument()
   })
 
-  it('shows a closed room for unknown rooms', async () => {
+  it('bilinmeyen salonlar için kapalı salon gösterir', async () => {
     renderVisitor('/m/kiyidan-kiyiya/rooms/yok')
     expect(await screen.findByRole('heading', { name: 'Bu salon kapalı' })).toBeInTheDocument()
   })
 })
 
-describe('lightbox focus', () => {
-  it('returns focus to the control that opened it', async () => {
+describe('lightbox odağı', () => {
+  it('odağı lightbox\'ı açan kontrole geri verir', async () => {
     renderVisitor('/m/kiyidan-kiyiya/rooms/e-0-1')
     const zoom = await screen.findByRole('button', { name: 'Anıyı büyüt' })
     await userEvent.click(zoom)

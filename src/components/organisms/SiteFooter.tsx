@@ -67,7 +67,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-16 flex flex-col gap-2 border-t border-[#3c3734] pt-6 text-xs text-[#9b948a] sm:flex-row sm:justify-between">
           <span>© {CURRENT_YEAR} Museum of Me</span>
-          <span lang="en">Your life. Your story. Your museum.</span>
+          <span>Hayatın. Hikâyen. Müzen.</span>
         </div>
       </div>
     </footer>

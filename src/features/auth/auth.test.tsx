@@ -35,8 +35,8 @@ beforeEach(async () => {
   sessionStorage.clear()
 })
 
-describe('login', () => {
-  it('shows validation messages for an empty form', async () => {
+describe('giriş', () => {
+  it('boş form için doğrulama mesajlarını gösterir', async () => {
     renderAuthRoutes('/login')
     await userEvent.click(screen.getByRole('button', { name: 'Giriş yap' }))
     expect(await screen.findByText('E-posta adresini gir.')).toBeInTheDocument()
@@ -44,7 +44,7 @@ describe('login', () => {
     expect(screen.getByLabelText('E-posta')).toHaveAttribute('aria-invalid', 'true')
   })
 
-  it('reports wrong credentials without leaving the page', async () => {
+  it('hatalı bilgileri sayfadan ayrılmadan bildirir', async () => {
     renderAuthRoutes('/login')
     await userEvent.type(screen.getByLabelText('E-posta'), DEMO_CREDENTIALS.email)
     await userEvent.type(screen.getByLabelText('Şifre'), 'YanlisSifre1')
@@ -53,7 +53,7 @@ describe('login', () => {
     expect(useSessionStore.getState().userId).toBeNull()
   })
 
-  it('signs in and returns to the requested page', async () => {
+  it('giriş yapar ve istenen sayfaya döner', async () => {
     renderAuthRoutes('/studio')
     expect(await screen.findByRole('heading', { name: 'Tekrar hoş geldin.' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'demo hesabını kullan' }))
@@ -62,7 +62,7 @@ describe('login', () => {
     expect(useSessionStore.getState().userId).toBe('u-defne')
   })
 
-  it('keeps a session out of localStorage when remember me is off', async () => {
+  it('"Beni hatırla" kapalıyken oturumu localStorage\'a yazmaz', async () => {
     renderAuthRoutes('/login')
     await userEvent.click(screen.getByRole('button', { name: 'demo hesabını kullan' }))
     await userEvent.click(screen.getByLabelText('Beni hatırla'))
@@ -73,8 +73,8 @@ describe('login', () => {
   })
 })
 
-describe('register', () => {
-  it('creates an account and opens the visitor museum entry', async () => {
+describe('kayıt', () => {
+  it('hesap oluşturur ve ziyaretçiyi müze oluşturma adımına yönlendirir', async () => {
     renderAuthRoutes('/register')
     await userEvent.type(screen.getByLabelText('Ad soyad'), 'Deniz Er')
     await userEvent.type(screen.getByLabelText('E-posta'), 'deniz@ornek.com')
@@ -87,28 +87,28 @@ describe('register', () => {
     expect(useSessionStore.getState().userId).toMatch(/^u-/)
   })
 
-  it('redirects signed in visitors away from guest pages', async () => {
+  it('giriş yapmış ziyaretçileri misafir sayfalarından yönlendirir', async () => {
     useSessionStore.getState().signIn('u-defne', true)
     renderAuthRoutes('/register')
     expect(await screen.findByRole('heading', { name: 'Müzem' })).toBeInTheDocument()
   })
 })
 
-describe('auth schemas', () => {
-  it('enforces password rules from the design', () => {
+describe('kimlik doğrulama şemaları', () => {
+  it('tasarımdaki şifre kurallarını uygular', () => {
     const base = { fullName: 'Ada', email: 'ada@ornek.com', acceptTerms: true }
     expect(registerSchema.safeParse({ ...base, password: 'kisa' }).success).toBe(false)
     expect(registerSchema.safeParse({ ...base, password: 'uzunsifre1' }).success).toBe(false)
     expect(registerSchema.safeParse({ ...base, password: 'Uzunsifre1' }).success).toBe(true)
   })
 
-  it('requires matching passwords on reset', () => {
+  it('sıfırlamada şifrelerin eşleşmesini zorunlu kılar', () => {
     const result = resetPasswordSchema.safeParse({ password: 'Uzunsifre1', confirmPassword: 'Uzunsifre2' })
     expect(result.success).toBe(false)
     expect(result.error?.issues[0]?.path).toEqual(['confirmPassword'])
   })
 
-  it('scores password strength', () => {
+  it('şifre gücünü puanlar', () => {
     expect(passwordStrength('')).toBe(0)
     expect(passwordStrength('abc')).toBe(1)
     expect(passwordStrength('Uzunsifre1')).toBe(2)
