@@ -132,7 +132,7 @@ Temel ilkeler:
 |---|---|
 | Arayüz | React 19, TypeScript 5.9 (strict) |
 | Derleme | Vite 8 |
-| Stil | Tailwind CSS 4 (tasarım token'ları `@theme` içinde), shadcn/ui (Radix tabanlı, yeniden biçimlendirildi) |
+| Stil | Tailwind CSS 4 ve shadcn/ui (Radix tabanlı, yeniden biçimlendirildi). Bileşenlerde yalnızca Tailwind sınıfları kullanılır; tek CSS dosyası Tailwind'in giriş dosyası `src/index.css` (tasarım token'ları `@theme`, font tanımları ve `@apply` ile yazılmış temel stiller) |
 | Yönlendirme | React Router 7 (rota bazlı code splitting) |
 | Sunucu durumu | TanStack Query 5 |
 | İstemci durumu | Zustand (yalnızca oturum için) |
@@ -234,7 +234,6 @@ src/
 ├── lib/              Token eşlemeleri, kategori etiketleri, görsel yardımcıları
 ├── services/         IndexedDB tabanlı mock servis katmanı
 ├── store/            Oturum deposu (Zustand)
-├── styles/           Font tanımları
 ├── test/             Test kurulumu ve yardımcıları
 ├── types/            Alan tipleri
 └── utils/            Tarih, Roma rakamı, Türkçe ek, slug, sıralama yardımcıları
