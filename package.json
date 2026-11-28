@@ -32,7 +32,6 @@
     "@tanstack/react-query": "^5.108.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "cn": "^0.5.2",
     "idb-keyval": "^6.3.0",
     "lucide-react": "^1.82.0",
     "radix-ui": "^1.8.1",
