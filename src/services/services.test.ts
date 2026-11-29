@@ -115,7 +115,7 @@ describe('salon ve anı servisleri', () => {
     const museum = await museumService.getByOwner('u-defne')
     const [first, second] = museum?.exhibitions ?? []
     const memory = first?.memories[0]
-    if (!first || !second || !memory) throw new Error('Seed data is missing')
+    if (!first || !second || !memory) throw new Error('Örnek veri eksik')
     await memoryService.update('u-defne', memory.id, { exhibitionId: second.id })
     const updated = await museumService.getByOwner('u-defne')
     expect(updated?.exhibitions[0]?.memories.map((entry) => entry.position)).toEqual([0, 1, 2])

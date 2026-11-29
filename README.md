@@ -65,7 +65,7 @@ Uygulama `http://localhost:5173` adresinde açılır. Ortam değişkeni gerekmez
 | Komut | Açıklama |
 |---|---|
 | `npm run dev` | Geliştirme sunucusunu başlatır |
-| `npm run build` | Production derlemesi alır (`dist/`) |
+| `npm run build` | Üretim derlemesi alır (`dist/`) |
 | `npm run preview` | Derleme çıktısını yerelde sunar |
 | `npm test` | Testleri çalıştırır |
 | `npm run lint` | Kod kalitesi kontrolü (oxlint) |
@@ -88,7 +88,7 @@ src/
 ├── hooks/, lib/, utils/, store/, types/   Yardımcılar, oturum deposu ve tipler
 ```
 
-## Önemli not: Backend yok
+## Önemli not: Sunucu yok
 
 Bu proje şu an **gerçek bir sunucu kullanmaz**. Tüm veriler tarayıcının IndexedDB'sinde saklanır; yalnızca o tarayıcıda ve o cihazda durur, kullanıcılar arasında paylaşılmaz. Kimlik doğrulama demo amaçlıdır ve güvenli değildir; şifre sıfırlama e-postası gönderilmez, sıfırlama bağlantısı ekranda gösterilir. Servis katmanı ileride gerçek bir API ile değiştirilebilecek şekilde ayrılmıştır.
 

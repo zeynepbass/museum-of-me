@@ -10,31 +10,31 @@ Son güncelleme: 2026-11-28
 
 ## Aşamalar
 
-| Faz | Branch | Durum |
+| Faz | Dal | Durum |
 |---|---|---|
 | 1 — Depo incelemesi | — | Tamamlandı |
 | 2 — Tasarım analizi | — | Tamamlandı |
-| 3 — Proje kurulumu | `feature/project-setup` | Tamamlandı, `main`'e merge edildi, branch silindi |
-| 4 — Tasarım sistemi | `feature/design-system` | Tamamlandı, merge edildi, branch silindi |
-| 4b — Veri katmanı | `feature/data-layer` | Tamamlandı, merge edildi, branch silindi |
-| 5 — Landing | `feature/landing-page` | Tamamlandı, merge edildi, branch silindi |
-| 6 — Kimlik doğrulama | `feature/auth` | Tamamlandı, merge edildi, branch silindi |
-| 7 — Müze yönetimi | `feature/museum-management` | Tamamlandı, merge edildi, branch silindi |
-| 8 — Salon yönetimi | `feature/exhibition-management` | Tamamlandı, merge edildi, branch silindi |
-| 9 — Anılar | `feature/memories` | Tamamlandı, merge edildi, branch silindi |
-| 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Tamamlandı, merge edildi, branch silindi |
-| 11 — Keşfet | `feature/explore` | Tamamlandı, merge edildi, branch silindi |
-| 12 — Profil | `feature/profile` | Tamamlandı, merge edildi, branch silindi |
-| 13 — Responsive ve erişilebilirlik | `feature/responsive-accessibility` | Tamamlandı, merge edildi, branch silindi |
-| 14 — Dokümantasyon ve lisans | `feature/documentation` | Tamamlandı, merge edildi, branch silindi |
+| 3 — Proje kurulumu | `feature/project-setup` | Tamamlandı, `main`'e birleştirildi, dal silindi |
+| 4 — Tasarım sistemi | `feature/design-system` | Tamamlandı, birleştirildi, dal silindi |
+| 4b — Veri katmanı | `feature/data-layer` | Tamamlandı, birleştirildi, dal silindi |
+| 5 — Açılış sayfası | `feature/landing-page` | Tamamlandı, birleştirildi, dal silindi |
+| 6 — Kimlik doğrulama | `feature/auth` | Tamamlandı, birleştirildi, dal silindi |
+| 7 — Müze yönetimi | `feature/museum-management` | Tamamlandı, birleştirildi, dal silindi |
+| 8 — Salon yönetimi | `feature/exhibition-management` | Tamamlandı, birleştirildi, dal silindi |
+| 9 — Anılar | `feature/memories` | Tamamlandı, birleştirildi, dal silindi |
+| 10 — Ziyaretçi deneyimi | `feature/visitor-experience` | Tamamlandı, birleştirildi, dal silindi |
+| 11 — Keşfet | `feature/explore` | Tamamlandı, birleştirildi, dal silindi |
+| 12 — Profil | `feature/profile` | Tamamlandı, birleştirildi, dal silindi |
+| 13 — Duyarlı tasarım ve erişilebilirlik | `feature/responsive-accessibility` | Tamamlandı, birleştirildi, dal silindi |
+| 14 — Dokümantasyon ve lisans | `feature/documentation` | Tamamlandı, birleştirildi, dal silindi |
 
 ## Tamamlanan işler (özet)
 
 - **Tasarım sistemi:** shadcn primitifleri token'larla yeniden biçimlendirildi; atomlar, moleküller (Frame + Placard, FormField, Byline, StatList, StateCard), ConfirmDialog.
-- **Veri katmanı:** `src/data/seed.ts` (8 kurgusal müze), IndexedDB tabanlı mock servisler (auth, müze, salon, anı, ziyaretçi defteri, profil, görsel). Sahiplik kontrolleri ve zincirleme silme testlerle doğrulandı.
-- **Landing:** hero duvarı, salon planlı önizleme, öne çıkan müzeler, nasıl çalışır, özellikler, kategori filtreli keşif, CTA, footer, mobil menü, 404. Masaüstü/tablet/mobil tarayıcıda doğrulandı; konsol hatası, kırık görsel ve yatay taşma yok.
+- **Veri katmanı:** `src/data/seed.ts` (8 kurgusal müze), IndexedDB tabanlı sahte servisler (auth, müze, salon, anı, ziyaretçi defteri, profil, görsel). Sahiplik kontrolleri ve zincirleme silme testlerle doğrulandı.
+- **Açılış sayfası:** karşılama duvarı, salon planlı önizleme, öne çıkan müzeler, nasıl çalışır, özellikler, kategori filtreli keşif, eylem çağrısı, alt bilgi, mobil menü, 404. Masaüstü/tablet/mobil tarayıcıda doğrulandı; konsol hatası, kırık görsel ve yatay taşma yok.
 
-- **Kimlik doğrulama (mock):** giriş, kayıt, şifremi unuttum, yeni şifre, çıkış; Zod doğrulama, şifre gücü, "Beni hatırla" (localStorage / sessionStorage), korumalı ve misafir rotaları, hesap menüsü, mobil sekme çubuğu. Sıfırlama e-postası gönderilmez; bağlantı ekranda "Demo sürümü" notuyla gösterilir. Tarayıcıda uçtan uca doğrulandı.
+- **Kimlik doğrulama (sahte):** giriş, kayıt, şifremi unuttum, yeni şifre, çıkış; Zod doğrulama, şifre gücü, "Beni hatırla" (localStorage / sessionStorage), korumalı ve misafir rotaları, hesap menüsü, mobil sekme çubuğu. Sıfırlama e-postası gönderilmez; bağlantı ekranda "Demo sürümü" notuyla gösterilir. Tarayıcıda uçtan uca doğrulandı.
 
 - **Müze yönetimi:** müze oluşturma sayfası (hesap başına bir müze), üç sütunlu editör kabuğu (üst çubuk, yapı paneli, tuval, düzenleyici; mobilde alttan açılan sayfa), müze bilgileri formu, kapak seçici (hazır görseller, dosya seçme, sürükle-bırak; tarayıcıda 1600 px'e küçültülür), yayınla/yayından kaldır, onaylı müze silme. Türkçe iyelik/yönelme ekleri için yardımcı eklendi.
 
@@ -48,7 +48,7 @@ Son güncelleme: 2026-11-28
 
 - **Profil:** kendi profil sayfası (çerçeveli portre, biyografi, sosyal bağlantılar, istatistikler, müzem kartı, yayındaki sergiler, çıkış), ziyaretçi görünümü (`/u/:username`; gizli müze gösterilmez), profil düzenleme formu (fotoğraf yükleme/kaldırma, ad, kullanıcı adı doğrulaması, biyografi, konum, Instagram, web sitesi). Lucide'nin yeni sürümünde marka ikonu olmadığı için Instagram ikonu Lucide çizgi diliyle küçük bir SVG bileşeni olarak eklendi.
 
-- **Responsive ve erişilebilirlik denetimi:** 16 rota axe-core (WCAG 2.1 A/AA + best practice) ile masaüstü ve mobilde tarandı. Bulunan sorunlar düzeltildi:
+- **Duyarlı tasarım ve erişilebilirlik denetimi:** 16 rota axe-core (WCAG 2.1 A/AA + best practice) ile masaüstü ve mobilde tarandı. Bulunan sorunlar düzeltildi:
   - Açık duvar renklerinde (adaçayı, okra, fildişi bant) ikincil metin kontrastı 3,1–4,3:1 idi. Duvara özel koyu tonlar (`ash-deep`, `wall-ink`) eklendi, hepsi ≥ 4,5:1.
   - "Yolda" hedef etiketi 2,7:1 idi; `brass-ink` ile 5,4:1.
   - Galeri butonlarının erişilebilir adı görünür başlığı içermiyordu; düzeltildi.
@@ -60,7 +60,7 @@ Son güncelleme: 2026-11-28
 
   Tasarımdan bilinçli sapmalar: açık duvarlardaki ikincil metin rengi ve "Yolda" etiketi biraz koyulaştırıldı. Tasarım dosyası Ash'in fildişi zemindeki kontrastını belirtiyordu, ancak açık duvarlardaki oran AA'nın altındaydı.
 
-- **Dokümantasyon ve lisans:** kapsamlı Türkçe README (özellikler, mimari, klasör yapısı, kurulum, komutlar, demo hesap, backend durumu, bilinen eksikler, 11 ekran görüntüsü); `LICENSE` Salonify lisansıyla birebir aynı, tek fark "SalonaBOX" → "MUSEUM OF ME" (`diff` ile doğrulandı); `package.json`'a lisans, yazar ve depo bilgisi eklendi.
+- **Dokümantasyon ve lisans:** kapsamlı Türkçe README (özellikler, mimari, klasör yapısı, kurulum, komutlar, demo hesap, sunucu durumu, bilinen eksikler, 11 ekran görüntüsü); `LICENSE` Salonify lisansıyla birebir aynı, tek fark "SalonaBOX" → "MUSEUM OF ME" (`diff` ile doğrulandı); `package.json`'a lisans, yazar ve depo bilgisi eklendi.
 
 ## Durum
 
@@ -92,18 +92,18 @@ Yok.
 ## Git ve GitHub
 
 - Depo: https://github.com/zeynepbass/museum-of-me (public, Türkçe açıklama ve kullanılan teknolojileri de kapsayan 19 topic ayarlandı).
-- `main` uzak depoyla senkron. Her özellik ayrı dalda geliştirildi, `--no-ff` ile merge edildi, merge sonrası kontroller yeniden çalıştırıldı ve dal hem yerelde hem uzakta silindi.
+- `main` uzak depoyla senkron. Her özellik ayrı dalda geliştirildi, `--no-ff` ile birleştirildi, birleştirme sonrası kontroller yeniden çalıştırıldı ve dal hem yerelde hem uzakta silindi.
 - Dallar: project-setup, design-system, data-layer, landing-page, auth, museum-management, exhibition-management, memories, visitor-experience, explore, profile, responsive-accessibility, documentation, tailwind-styles (kullanılmayan `cn` paketi kaldırıldı, temel stiller Tailwind `@apply` ile yazıldı, ayrı font CSS dosyası giriş dosyasına taşındı).
 - Commit yazarları: kullanıcının yapılandırılmış Git kimliği ve her özellikte bir commit için şeffaf `Claude <noreply@anthropic.com>` yazar kimliği.
 
-## Backend durumu
+## Sunucu durumu
 
-Gerçek backend yok. Planlanan yapı:
-- Veri: tarayıcıda IndexedDB (`idb-keyval`) üzerinde merkezi mock servis katmanı. Veriler yalnızca o tarayıcıda saklanır.
-- Kimlik doğrulama: mock. Şifreler gerçek bir sunucuda doğrulanmaz; üretim için güvenli değildir.
+Gerçek sunucu yok. Planlanan yapı:
+- Veri: tarayıcıda IndexedDB (`idb-keyval`) üzerinde merkezi sahte servis katmanı. Veriler yalnızca o tarayıcıda saklanır.
+- Kimlik doğrulama: sahte. Şifreler gerçek bir sunucuda doğrulanmaz; üretim için güvenli değildir.
 - Görsel yükleme: tarayıcıda yeniden boyutlandırılıp IndexedDB'de saklanır; sunucuya yükleme yoktur.
 
-Gerçek backend gerektiren noktalar: kimlik doğrulama ve oturum, şifre sıfırlama e-postası, görsel depolama (CDN), müzelerin kullanıcılar arasında paylaşılması, ziyaretçi sayaçları ve beğeniler, ziyaretçi defteri.
+Gerçek sunucu gerektiren noktalar: kimlik doğrulama ve oturum, şifre sıfırlama e-postası, görsel depolama (CDN), müzelerin kullanıcılar arasında paylaşılması, ziyaretçi sayaçları ve beğeniler, ziyaretçi defteri.
 
 ## Sonraki oturumda devam
 
