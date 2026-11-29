@@ -8,7 +8,7 @@ const css = readFileSync(`${process.cwd()}/src/index.css`, 'utf8')
 
 function token(name: string): string {
   const match = new RegExp(`--color-${name}:\\s*(#[0-9a-f]{6})`, 'i').exec(css)
-  if (!match?.[1]) throw new Error(`Missing color token ${name}`)
+  if (!match?.[1]) throw new Error(`Renk değişkeni eksik: ${name}`)
   return match[1]
 }
 
@@ -25,7 +25,7 @@ function contrast(a: string, b: string): number {
 
 describe('renk kontrastı', () => {
   it.each(WALL_COLORS.filter((color) => !wallThemes[color].isDark))(
-    'secondary text on the %s wall meets WCAG AA',
+    '%s duvarındaki ikincil metin WCAG AA ölçütünü karşılar',
     (color) => {
       const ink = /text-([a-z-]+)/.exec(wallThemes[color].muted)?.[1] ?? ''
       expect(contrast(token(ink), token(`room-${color}`))).toBeGreaterThanOrEqual(4.5)

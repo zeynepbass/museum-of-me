@@ -5,6 +5,7 @@ export function Toaster(props: ToasterProps) {
   return (
     <Sonner
       position="bottom-right"
+      containerAriaLabel="Bildirimler"
       icons={{
         success: <CircleCheck className="size-5 text-[#9fc7a9]" aria-hidden="true" />,
         error: <CircleAlert className="size-5 text-[#f0a39b]" aria-hidden="true" />,
