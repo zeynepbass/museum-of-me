@@ -31,6 +31,13 @@ Sıradan bir profil sayfası, blog ya da fotoğraf galerisi değildir. Uygulama 
 |---|---|---|
 | ![Müze sayfası](docs/screenshots/museum.jpg) | ![Sergi salonu](docs/screenshots/exhibition.jpg) | ![Editör](docs/screenshots/studio.jpg) |
 
+## Dil ve yerelleştirme
+
+- Arayüzün tamamı Türkçedir: sayfalar, formlar, bildirimler, hata mesajları, ekran okuyucu etiketleri ve örnek müzeler.
+- Tarihler, sayılar ve göreli zamanlar `tr-TR` biçimiyle gösterilir (örneğin *Temmuz 2014*, *1.284*).
+- Arama, Türkçe İ/i ve I/ı harflerine duyarlıdır; isimlere gelen ekler ünlü uyumuna göre yazılır (*Defne'nin*, *Umut'un*).
+- Örnek müzelerdeki kişiler kurgusaldır, içerikler Türkiye'den anılarla hazırlanmıştır.
+
 ## Kurulum
 
 Gereksinim: **Node.js 22** veya üzeri.
@@ -81,8 +88,9 @@ React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui (Radix), React Router 7, T
 ```
 src/
 ├── app/          Uygulama kabuğu: rotalar, yerleşimler, sağlayıcılar
-├── components/   Ortak arayüz bileşenleri (atoms, molecules, organisms, templates, ui)
-├── features/     Özellikler: auth, landing, studio, museum, exhibition, memories, explore, profile
+├── components/   Ortak arayüz bileşenleri (atom, molekül, organizma, şablon ve ui)
+├── features/     Özellikler: kimlik doğrulama (auth), açılış (landing), editör (studio), müze (museum),
+│                 sergi (exhibition), anılar (memories), keşfet (explore), profil (profile)
 ├── services/     Tarayıcıda çalışan veri katmanı (IndexedDB)
 ├── data/         Örnek veri
 ├── hooks/, lib/, utils/, store/, types/   Yardımcılar, oturum deposu ve tipler
@@ -90,7 +98,7 @@ src/
 
 ## Önemli not: Sunucu yok
 
-Bu proje şu an **gerçek bir sunucu kullanmaz**. Tüm veriler tarayıcının IndexedDB'sinde saklanır; yalnızca o tarayıcıda ve o cihazda durur, kullanıcılar arasında paylaşılmaz. Kimlik doğrulama demo amaçlıdır ve güvenli değildir; şifre sıfırlama e-postası gönderilmez, sıfırlama bağlantısı ekranda gösterilir. Servis katmanı ileride gerçek bir API ile değiştirilebilecek şekilde ayrılmıştır.
+Bu proje şu an **gerçek bir sunucu kullanmaz**. Tüm veriler tarayıcının IndexedDB'sinde saklanır; yalnızca o tarayıcıda ve o cihazda durur, kullanıcılar arasında paylaşılmaz. Kimlik doğrulama demo amaçlıdır ve güvenli değildir; şifre sıfırlama e-postası gönderilmez, sıfırlama bağlantısı ekranda gösterilir. Servis katmanı ileride gerçek bir sunucu API'siyle değiştirilebilecek şekilde ayrılmıştır.
 
 ## Lisans
 
