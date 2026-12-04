@@ -3,7 +3,7 @@ import { toast } from 'sonner'
 
 export function useShare() {
   return useCallback(async (title: string, path: string) => {
-    const url = new URL(path, window.location.origin).toString()
+    const url = new URL(import.meta.env.BASE_URL + path.replace(/^\//, ''), window.location.origin).toString()
     if (typeof navigator.share === 'function') {
       try {
         await navigator.share({ title, url })
