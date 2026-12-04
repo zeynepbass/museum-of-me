@@ -4,6 +4,8 @@
 
 **MUSEUM OF ME**, hayatındaki önemli anları, anıları, deneyimleri, öğrendiklerini ve hedeflerini salon salon gezilebilen kişisel bir dijital müzeye dönüştüren bir web uygulamasıdır.
 
+**Canlı demo:** [zeynepbass.github.io/museum-of-me/](https://zeynepbass.github.io/museum-of-me/)
+
 ![Açılış sayfası](docs/screenshots/landing.jpg)
 
 ## Nedir?
